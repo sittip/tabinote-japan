@@ -1,9 +1,10 @@
 import { bindings, defineConfig } from 'cf/config';
+import * as entrypoint from './src/worker.js' with { type: 'cf-worker' };
 
 export default defineConfig({
   worker: {
     name: 'tabinote-japan',
-    entrypoint: './src/worker.js',
+    entrypoint,
     compatibilityDate: '2026-12-30',
     workersDev: true,
     assets: {

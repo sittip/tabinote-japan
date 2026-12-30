@@ -52,19 +52,18 @@ node tests/verify.mjs
 
 ```bash
 npm ci
-npm run build
 npx cf auth login   # หรือตั้งค่า CLOUDFLARE_API_TOKEN
-npx cf deploy
+npx cf build
+npx cf deploy --prebuilt
 ```
 
 ### วิธีที่ 2: Deploy ผ่าน Cloudflare Dashboard (Workers Builds)
 
 1. ไปที่ **Cloudflare Dashboard → Workers & Pages → Create → Import a repository**
 2. เลือก GitHub repository **`sittip/tabinote-japan`** (branch `main`)
-3. ตั้งค่า Build & Deploy:
-   - **Build command**: `npm ci && npm run build`
-   - **Assets directory**: `dist/cf`
-   - **Worker entrypoint**: `src/worker.js` (อ่านค่าจาก `cloudflare.config.ts`)
+3. ตั้งค่า Build & Deploy (ค่ามาตรฐานที่ Cloudflare ตรวจจับให้อัตโนมัติ):
+   - **Build command**: `npx cf build` (หรือ `npm run build`)
+   - **Deploy command**: `npx cf deploy --prebuilt` (หรือ `npx cf deploy`)
 4. กด **Save and Deploy** — แอพจะออนไลน์บน `https://tabinote-japan.<your-subdomain>.workers.dev`
 
 ---
@@ -73,7 +72,8 @@ npx cf deploy
 
 ```text
 ├── cloudflare.config.ts     # Typed Cloudflare Workers configuration (cf CLI)
-├── build.mjs                # Build script (dist/cf/, dist/index.html, dist/artifact.html)
+├── vite.config.mjs          # Vite + @cloudflare/vite-plugin build integration
+├── build.mjs                # Asset build script (dist/cf/, dist/index.html, dist/artifact.html)
 ├── tailwind.config.cjs      # Tailwind CSS v3.4.17 config
 ├── src/
 │   ├── worker.js            # Cloudflare Worker (Static Assets, headers, /health, JSON logs)
