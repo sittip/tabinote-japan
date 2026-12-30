@@ -1,0 +1,148 @@
+/* TabiNote Japan — Semantic Theme Styles (NO :root color fallbacks here!) */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Tabular figures for JPY / THB amounts and transit timings */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean custom scrollbars for horizontal day/city strips */
+.tabi-scroll-x {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.tabi-scroll-x::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.tabi-scroll-x::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tabi-scroll-x::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 9999px;
+}
+
+/* Interactive surfaces & focus states */
+button,
+input,
+select,
+textarea {
+  font-size: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Subtle Japanese travel-journal card accent */
+.tabi-card {
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 0.875rem;
+}
+
+.tabi-nav-btn {
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.tabi-nav-btn[data-active="true"] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.tabi-nav-btn[data-active="false"] {
+  background-color: transparent;
+  color: var(--muted-foreground);
+}
+
+.tabi-nav-btn[data-active="false"]:hover {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+/* Mobile bottom navigation active indicator */
+.tabi-mobile-nav-btn {
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.tabi-mobile-nav-btn[data-active="true"] {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.tabi-mobile-nav-btn[data-active="false"] {
+  color: var(--muted-foreground);
+}
+
+/* Toast animations */
+@keyframes tabiToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tabiToastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+.tabi-toast {
+  animation: tabiToastIn 180ms ease-out forwards;
+}
+
+.tabi-toast-leave {
+  animation: tabiToastOut 200ms ease-in forwards;
+}
+
+/* Modal backdrop transition */
+@keyframes tabiFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tabi-modal-backdrop {
+  animation: tabiFadeIn 150ms ease-out;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+/* Safe area spacing for mobile sticky bottom bar */
+.tabi-safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}

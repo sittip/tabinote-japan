@@ -1,0 +1,19 @@
+{
+  "name": "tabinote-japan",
+  "version": "1.0.0",
+  "description": "TabiNote Japan (แอพเดินทางไปประเทศญี่ปุ่น) — Thai-language Japan travel planner with daily itinerary, interactive map & navigation, train route finder, and trip expense tracker.",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node -c src/data/japan-data.js && node -c src/store.js && node -c src/app.js && node -c src/worker.js && node -c build.mjs",
+    "test": "node tests/verify.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^3.4.17"
+  }
+}
