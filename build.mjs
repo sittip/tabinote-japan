@@ -85,54 +85,54 @@ function validateJapanData() {
   );
 }
 
-const STANDALONE_THEME_CSS = `/* Standalone Browser Fallback Theme Tokens (ONLY in dist/index.html) */
+const STANDALONE_THEME_CSS = `/* Standalone Browser Fallback Theme Tokens (ONLY in dist/index.html & dist/cf/) */
 :root {
-  --background: #f8f7f4;
-  --content: #f2f0eb;
+  --background: #fafafa;
+  --content: #f4f4f5;
   --card: #ffffff;
-  --sidebar: #f4f2ed;
-  --border: #e2dfd7;
-  --card-border: #e8e5dd;
-  --foreground: #1c1917;
-  --muted-foreground: #57534e;
-  --placeholder: #a8a29e;
-  --code-foreground: #b91c1c;
-  --primary: #c83228;
+  --sidebar: #f4f4f5;
+  --border: #e4e4e7;
+  --card-border: #ececee;
+  --foreground: #18181b;
+  --muted-foreground: #71717a;
+  --placeholder: #a1a1aa;
+  --code-foreground: #be123c;
+  --primary: #be123c;
   --primary-foreground: #ffffff;
-  --secondary: #ede9e0;
-  --secondary-foreground: #292524;
-  --accent: #f3ece1;
-  --link: #0369a1;
-  --success: #15803d;
-  --warning: #b45309;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #27272a;
+  --accent: #f4f4f5;
+  --link: #0284c7;
+  --success: #16a34a;
+  --warning: #d97706;
   --error: #dc2626;
-  --chart-1: #ea580c;
+  --chart-1: #e11d48;
   --chart-2: #0284c7;
   --chart-3: #7c3aed;
-  --chart-4: #db2777;
+  --chart-4: #d97706;
   --chart-5: #059669;
-  --chart-6: #64748b;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans Thai", Roboto, sans-serif;
+  --chart-6: #71717a;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Hiragino Sans", "Noto Sans Thai", Roboto, sans-serif;
   font-size: 14px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #141312;
-    --content: #1c1a18;
-    --card: #211f1d;
-    --sidebar: #1a1816;
-    --border: #332f2b;
-    --card-border: #2c2926;
-    --foreground: #f5f3ef;
-    --muted-foreground: #a8a29e;
-    --placeholder: #78716c;
-    --code-foreground: #f87171;
-    --primary: #e04f44;
+    --background: #121214;
+    --content: #18181b;
+    --card: #1c1c1f;
+    --sidebar: #161618;
+    --border: #27272a;
+    --card-border: #27272a;
+    --foreground: #f4f4f5;
+    --muted-foreground: #a1a1aa;
+    --placeholder: #71717a;
+    --code-foreground: #fb7185;
+    --primary: #e11d48;
     --primary-foreground: #ffffff;
-    --secondary: #2e2a26;
-    --secondary-foreground: #f5f3ef;
-    --accent: #2a2520;
+    --secondary: #27272a;
+    --secondary-foreground: #f4f4f5;
+    --accent: #27272a;
     --link: #38bdf8;
     --success: #22c55e;
     --warning: #f59e0b;
@@ -250,7 +250,7 @@ function buildCloudflareAssets({ stylesCss, scripts }) {
   const description =
     'TabiNote Japan (ทาบิโน้ต เจแปน) แอพวางแผนและเดินทางเที่ยวญี่ปุ่นภาษาไทย ครบทั้งแผนทริปรายวัน แผนที่และนำทาง ค้นหาเส้นทางรถไฟ JR/Shinkansen/Subway และบันทึกค่าใช้จ่ายเงินเยน-บาท';
   const toriiFaviconSvg =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#c83228"/><path d="M5 10c6-2 16-2 22 0M7 14h18M11 10.5V26M21 10.5V26M16 10.5V14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#be123c"/><path d="M5 10c6-2 16-2 22 0M7 14h18M11 10.5V26M21 10.5V26M16 10.5V14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
   const faviconHref = `data:image/svg+xml,${encodeURIComponent(toriiFaviconSvg)}`;
   const bodyClass = 'bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0';
 
@@ -261,7 +261,7 @@ function buildCloudflareAssets({ stylesCss, scripts }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>${title}</title>
   <meta name="description" content="${description}" />
-  <meta name="theme-color" content="#c83228" />
+  <meta name="theme-color" content="#be123c" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="th_TH" />
   <meta property="og:title" content="${title}" />

@@ -679,22 +679,16 @@
   // 3. Inline SVG Icons
   // ---------------------------------------------------------------------------
   var ICONS = {
-    train: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><path d="M8 18l-2 3"/><path d="M16 18l2 3"/></svg>',
-    swap: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>',
-    search: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
-    clock: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    transfer: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>',
-    ticket: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>',
-    calendarPlus: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>',
-    wallet: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>',
-    mapExternal: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+    train: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><path d="M8 18l-2 3"/><path d="M16 18l2 3"/></svg>',
+    swap: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg>',
+    plus: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>',
+    wallet: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>',
+    mapExternal: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
     chevronDown: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     chevronUp: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>',
-    alert: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-    check: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
-    walk: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 2v4"/><path d="M7 14l2-5 4 1 3 3"/><path d="M9 14l-2 4"/></svg>',
-    spark: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-    close: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    alert: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    check: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    walk: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="1.8"/><path d="M10 21l2-6 3 2v4"/><path d="M7 14l2-5 4 1 3 3"/><path d="M9 14l-2 4"/></svg>',
   };
 
   // ---------------------------------------------------------------------------
@@ -793,36 +787,19 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 5. Render Helpers
+  // 5. Minimal Render Helpers
   // ---------------------------------------------------------------------------
-  function renderLineCodeBadges(station, railLines, store, maxCount) {
-    var lines = Array.isArray(station && station.lines) ? station.lines : [];
-    var limit = maxCount || 4;
-    var html = '';
-    for (var i = 0; i < Math.min(lines.length, limit); i++) {
-      var info = getLineInfo(railLines, lines[i]);
-      var textColor = getContrastTextColor(info.color);
-      html += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold leading-none" style="background-color:' + info.color + ';color:' + textColor + ';">' + esc(store, info.code) + '</span>';
-    }
-    if (lines.length > limit) {
-      html += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]">+' + (lines.length - limit) + '</span>';
-    }
-    return html;
-  }
-
   function renderComboDropdownItems(ctx, field) {
     var data = ctx.data;
     var store = ctx.store;
     var q = getTrainQuery(ctx.state, data);
     var selectedId = field === 'from' ? q.fromId : q.toId;
-    var otherId = field === 'from' ? q.toId : q.fromId;
     var queryStr = ctx.searchText[field] || '';
     var matches = searchStations(data, queryStr);
     var cityMap = getCityMap(data);
-    var railLines = (data && data.RAIL_LINES) ? data.RAIL_LINES : {};
 
     if (matches.length === 0) {
-      return '<div class="p-4 text-center text-xs text-[var(--muted-foreground)]">ไม่พบสถานีที่ตรงกับ "' + esc(store, queryStr) + '" — ลองค้นหาเป็นไทย อังกฤษ หรือญี่ปุ่น เช่น ชินจูกุ, Shinjuku, 新宿</div>';
+      return '<div class="px-3.5 py-4 text-center text-xs text-[var(--muted-foreground)]">ไม่พบสถานี "' + esc(store, queryStr) + '"</div>';
     }
 
     var html = '';
@@ -832,28 +809,22 @@
       var city = cityMap[st.city];
       var cityLabel = city ? (city.nameTh || city.nameEn) : st.city;
       var isSelected = st.id === selectedId;
-      var isOther = st.id === otherId;
+      var subParts = [];
+      if (st.nameJp) subParts.push(st.nameJp);
+      if (st.nameEn) subParts.push(st.nameEn);
+      var subLabel = subParts.join(' · ');
 
       html += ''
         + '<button type="button" data-action="select-station" data-field="' + field + '" data-station-id="' + esc(store, st.id) + '" '
-        + 'class="w-full text-left px-3 py-2.5 flex items-start justify-between gap-2 border-b border-[var(--border)] last:border-b-0 transition-colors '
+        + 'class="w-full text-left px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors '
         + (isSelected ? 'bg-[var(--secondary)]' : 'hover:bg-[var(--content)]') + '">'
-        +   '<div class="min-w-0 flex-1">'
-        +     '<div class="flex flex-wrap items-center gap-1.5">'
-        +       '<span class="text-sm font-semibold text-[var(--foreground)]">' + esc(store, st.nameTh) + '</span>'
-        +       (st.nameJp ? '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, st.nameJp) + '</span>' : '')
-        +       (st.isAirport ? '<span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">สนามบิน</span>' : '')
-        +       (st.isShinkansen ? '<span class="px-1.5 py-0.5 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">ชินคันเซ็น</span>' : '')
-        +       (isOther ? '<span class="px-1.5 py-0.5 rounded text-xs text-[var(--muted-foreground)] border border-[var(--border)]">' + (field === 'from' ? 'ปลายทาง' : 'ต้นทาง') + '</span>' : '')
-        +     '</div>'
-        +     '<div class="flex flex-wrap items-center gap-1.5 mt-1">'
-        +       '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, st.nameEn) + '</span>'
-        +       '<span class="text-xs text-[var(--muted-foreground)]">•</span>'
-        +       '<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">' + esc(store, cityLabel) + '</span>'
-        +     '</div>'
+        +   '<div class="min-w-0 flex-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">'
+        +     '<span class="text-sm font-medium text-[var(--foreground)] truncate">' + esc(store, st.nameTh) + '</span>'
+        +     (subLabel ? '<span class="text-xs text-[var(--muted-foreground)] truncate">' + esc(store, subLabel) + '</span>' : '')
         +   '</div>'
-        +   '<div class="flex flex-wrap justify-end gap-1 shrink-0 max-w-[115px] pt-0.5">'
-        +     renderLineCodeBadges(st, railLines, store, 3)
+        +   '<div class="flex items-center gap-1.5 shrink-0">'
+        +     (cityLabel ? '<span class="px-2 py-0.5 rounded-md bg-[var(--content)] text-xs text-[var(--muted-foreground)]">' + esc(store, cityLabel) + '</span>' : '')
+        +     (isSelected ? '<span class="text-[var(--primary)]">' + ICONS.check + '</span>' : '')
         +   '</div>'
         + '</button>';
     }
@@ -863,8 +834,27 @@
   function updateComboDropdownDOM(ctx, field) {
     if (!ctx.container) return;
     var dropdown = ctx.container.querySelector('[data-trains-dropdown="' + field + '"]');
-    if (!dropdown) return;
+    var input = ctx.container.querySelector('[data-action="combo-input"][data-field="' + field + '"]');
+    var chevron = ctx.container.querySelector('[data-combo-chevron="' + field + '"]');
     var isOpen = ctx.openCombo === field;
+
+    if (input) {
+      var closedPh = input.getAttribute('data-closed-placeholder') || '';
+      var openPh = input.getAttribute('data-open-placeholder') || closedPh;
+      input.setAttribute('placeholder', isOpen ? openPh : closedPh);
+      if (!isOpen) {
+        input.value = '';
+        input.classList.remove('placeholder:text-[var(--muted-foreground)]', 'placeholder:font-normal');
+        input.classList.add('placeholder:text-[var(--foreground)]', 'placeholder:font-medium');
+      } else {
+        input.classList.remove('placeholder:text-[var(--foreground)]', 'placeholder:font-medium');
+        input.classList.add('placeholder:text-[var(--muted-foreground)]', 'placeholder:font-normal');
+      }
+    }
+    if (chevron) {
+      chevron.innerHTML = isOpen ? ICONS.chevronUp : ICONS.chevronDown;
+    }
+    if (!dropdown) return;
     if (isOpen) {
       dropdown.classList.remove('hidden');
       dropdown.innerHTML = renderComboDropdownItems(ctx, field);
@@ -873,121 +863,94 @@
     }
   }
 
-  function renderStationCombobox(ctx, field, labelTh, station, cityMap, railLines) {
+  function renderStationCombobox(ctx, field, labelTh, station) {
     var store = ctx.store;
     var isOpen = ctx.openCombo === field;
     var inputVal = isOpen ? ctx.searchText[field] : '';
-    var placeholder = station
-      ? (station.nameTh + (station.nameJp ? ' (' + station.nameJp + ')' : ''))
-      : 'พิมพ์ค้นหาสถานี เช่น ชินจูกุ, Shinjuku, 新宿...';
-    var city = station && cityMap[station.city];
-    var cityName = city ? (city.nameTh || city.nameEn) : (station ? station.city : '');
-    var dotColor = field === 'from' ? 'bg-[var(--primary)]' : 'bg-[var(--success)]';
+    var closedPlaceholder = station
+      ? (station.nameTh + (station.nameJp ? ' · ' + station.nameJp : ''))
+      : 'เลือกสถานี...';
+    var openPlaceholder = station
+      ? ('ค้นหาสถานี (' + station.nameTh + ')')
+      : 'ค้นหา ไทย / EN / 日本語...';
+    var dotClass = field === 'from'
+      ? 'w-2 h-2 rounded-full border-2 border-[var(--primary)] inline-block'
+      : 'w-2 h-2 rounded-full bg-[var(--primary)] inline-block';
 
     return ''
       + '<div class="relative flex-1 min-w-0" data-trains-combo="' + field + '">'
-      +   '<label class="flex items-center justify-between gap-2 text-xs font-medium text-[var(--muted-foreground)] mb-1.5">'
-      +     '<span class="inline-flex items-center gap-1.5">'
-      +       '<span class="w-2.5 h-2.5 rounded-full ' + dotColor + ' inline-block"></span>'
-      +       esc(store, labelTh)
+      +   '<div class="relative flex items-center min-h-[42px] rounded-xl bg-[var(--content)] border border-[var(--border)] focus-within:border-[var(--primary)] transition-colors">'
+      +     '<span class="pl-3 pr-1.5 inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] select-none shrink-0">'
+      +       '<span class="' + dotClass + '"></span>'
+      +       '<span>' + esc(store, labelTh) + '</span>'
       +     '</span>'
-      +     (station && cityName ? '<span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">' + esc(store, cityName) + '</span>' : '')
-      +   '</label>'
-      +   '<div class="relative">'
-      +     '<span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]">' + ICONS.search + '</span>'
       +     '<input type="text" autocomplete="off" data-action="combo-input" data-field="' + field + '" '
+      +       'data-closed-placeholder="' + esc(store, closedPlaceholder) + '" '
+      +       'data-open-placeholder="' + esc(store, openPlaceholder) + '" '
       +       'value="' + esc(store, inputVal) + '" '
-      +       'placeholder="' + esc(store, placeholder) + '" '
+      +       'placeholder="' + esc(store, isOpen ? openPlaceholder : closedPlaceholder) + '" '
       +       'aria-label="' + esc(store, labelTh) + '" '
-      +       'class="w-full min-h-[42px] pl-9 pr-9 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder:text-[var(--foreground)] placeholder:font-medium focus:outline-none focus:border-[var(--primary)]" />'
-      +     '<button type="button" data-action="toggle-combo" data-field="' + field + '" aria-label="เปิดรายการสถานี" '
-      +       'class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]">'
-      +       (isOpen ? ICONS.chevronUp : ICONS.chevronDown)
+      +       'class="w-full min-w-0 flex-1 py-2 pl-1 pr-8 bg-transparent text-sm text-[var(--foreground)] '
+      +       (isOpen ? 'placeholder:text-[var(--muted-foreground)] placeholder:font-normal' : 'placeholder:text-[var(--foreground)] placeholder:font-medium')
+      +       ' focus:outline-none" />'
+      +     '<button type="button" data-action="toggle-combo" data-field="' + field + '" aria-label="เปิดรายการสถานี' + esc(store, labelTh) + '" '
+      +       'class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)]">'
+      +       '<span data-combo-chevron="' + field + '">' + (isOpen ? ICONS.chevronUp : ICONS.chevronDown) + '</span>'
       +     '</button>'
       +   '</div>'
-      +   (station
-            ? '<div class="mt-1.5 flex flex-wrap items-center gap-1.5">'
-              + '<span class="text-xs text-[var(--muted-foreground)] truncate">' + esc(store, station.nameEn) + '</span>'
-              + renderLineCodeBadges(station, railLines, store, 4)
-              + '</div>'
-            : '<div class="mt-1.5 text-xs text-[var(--muted-foreground)]">รองรับค้นหา ไทย / อังกฤษ / ญี่ปุ่น</div>')
-      +   '<div data-trains-dropdown="' + field + '" class="' + (isOpen ? '' : 'hidden ') + 'absolute left-0 right-0 top-[72px] z-30 max-h-72 overflow-y-auto rounded-xl bg-[var(--card)] border border-[var(--card-border)] shadow-lg">'
+      +   '<div data-trains-dropdown="' + field + '" class="' + (isOpen ? '' : 'hidden ') + 'absolute left-0 right-0 top-full mt-1.5 z-30 max-h-64 overflow-y-auto rounded-xl bg-[var(--card)] border border-[var(--card-border)] shadow-lg divide-y divide-[var(--border)]">'
       +     (isOpen ? renderComboDropdownItems(ctx, field) : '')
       +   '</div>'
       + '</div>';
   }
 
-  function renderRouteSummaryCard(route, isActive, store, state) {
+  function renderRouteOptionTab(route, isActive, store, state) {
     var totalCost = route.totalFareYen + route.totalExpressYen;
     var transferLabel = route.transfers === 0
-      ? 'ต่อเดียว ไม่ต้องเปลี่ยนขบวน'
-      : 'เปลี่ยนขบวน ' + route.transfers + ' ครั้ง';
-
-    var jrBadge = '';
-    if (route.jrPassFullCovered) {
-      jrBadge = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--success)]">' + ICONS.check + 'JR Pass ใช้ได้ทั้งหมด</span>';
-    } else if (route.jrPassPartialCovered) {
-      jrBadge = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--warning)]">JR Pass บางช่วง + บัตร IC</span>';
-    } else {
-      jrBadge = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">บัตร IC / ตั๋วปกติ</span>';
-    }
-
-    var linesPreview = '';
-    for (var i = 0; i < route.legs.length; i++) {
-      var leg = route.legs[i];
-      var textColor = getContrastTextColor(leg.line.color);
-      if (i > 0) {
-        linesPreview += '<span class="text-xs text-[var(--muted-foreground)]">→</span>';
-      }
-      linesPreview += '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold" style="background-color:' + leg.line.color + ';color:' + textColor + ';">' + esc(store, leg.line.code) + '</span>';
-    }
+      ? 'ต่อเดียวถึง'
+      : 'เปลี่ยน ' + route.transfers + ' ครั้ง';
 
     return ''
       + '<button type="button" data-action="select-route" data-route-id="' + esc(store, route.id) + '" '
-      + 'class="w-full text-left rounded-2xl p-4 border transition-all '
+      + 'class="flex-1 min-w-[144px] text-left rounded-xl px-3.5 py-2.5 border transition-colors '
       + (isActive
-          ? 'bg-[var(--card)] border-[var(--primary)] ring-2 ring-[var(--primary)]/20'
-          : 'bg-[var(--card)] border-[var(--card-border)] hover:border-[var(--primary)]/60') + '">'
-      +   '<div class="flex items-center justify-between gap-2 mb-2.5">'
-      +     '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold '
-      +       (isActive ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]') + '">'
-      +       esc(store, route.labelTh)
-      +     '</span>'
-      +     '<span class="inline-flex items-center gap-1 text-sm font-bold text-[var(--foreground)]">'
-      +       ICONS.clock
-      +       esc(store, formatDurationTh(route.totalMinutes))
-      +     '</span>'
+          ? 'bg-[var(--card)] border-[var(--primary)]'
+          : 'bg-[var(--card)] border-[var(--card-border)] hover:bg-[var(--content)]') + '">'
+      +   '<div class="flex items-center justify-between gap-1.5">'
+      +     '<span class="text-xs font-semibold text-[var(--foreground)]">เวลา ' + Math.round(Number(route.totalMinutes) || 0) + ' นาที</span>'
+      +     (isActive ? '<span class="w-1.5 h-1.5 rounded-full bg-[var(--primary)] shrink-0"></span>' : '')
       +   '</div>'
-      +   '<div class="flex items-baseline justify-between gap-2 mb-2">'
-      +     '<div>'
-      +       '<span class="text-lg font-bold text-[var(--foreground)]">' + esc(store, fmtYen(store, totalCost)) + '</span>'
-      +       '<span class="ml-1.5 text-xs text-[var(--muted-foreground)]">(' + esc(store, fmtThb(store, totalCost, state)) + ')</span>'
-      +     '</div>'
-      +     '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, transferLabel) + '</span>'
+      +   '<div class="mt-0.5 text-sm font-bold text-[var(--foreground)] whitespace-nowrap">'
+      +     esc(store, fmtYen(store, totalCost))
+      +     ' <span class="text-xs font-normal text-[var(--muted-foreground)]">(' + esc(store, fmtThb(store, totalCost, state)) + ')</span>'
       +   '</div>'
-      +   (route.totalExpressYen > 0
-            ? '<div class="text-xs text-[var(--warning)] mb-2">รวมค่าด่วนพิเศษ/จองที่นั่ง ' + esc(store, fmtYen(store, route.totalExpressYen)) + '</div>'
-            : '')
-      +   '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">'
-      +     '<div class="flex flex-wrap items-center gap-1">' + linesPreview + '</div>'
-      +     jrBadge
+      +   '<div class="mt-0.5 flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] whitespace-nowrap">'
+      +     '<span>' + esc(store, transferLabel) + '</span>'
+      +     (route.jrPassFullCovered ? '<span class="text-[var(--success)] font-medium">· JR Pass</span>' : '')
       +   '</div>'
       + '</button>';
   }
 
-  function renderTrainTimeline(ctx, route, originStation, destStation) {
+  function renderTrainTimeline(ctx, route, originStation, destStation, q) {
     var store = ctx.store;
     var state = ctx.state;
-    var data = ctx.data;
-    var cityMap = getCityMap(data);
     var totalCost = route.totalFareYen + route.totalExpressYen;
-    var selectedDay = getSelectedDay(state);
-    var dayLabel = selectedDay ? (selectedDay.title || selectedDay.id) : 'แผนทริป';
+    var transferSummary = route.transfers === 0
+      ? 'ต่อเดียวถึง'
+      : 'เปลี่ยน ' + route.transfers + ' ครั้ง';
 
     var mapsUrl = 'https://www.google.com/maps/dir/?api=1&origin='
       + encodeURIComponent(originStation.lat + ',' + originStation.lng)
       + '&destination=' + encodeURIComponent(destStation.lat + ',' + destStation.lng)
       + '&travelmode=transit';
+
+    var jrNotice = '';
+    if (q && q.jrPassOnly && route.jrPassFallback) {
+      jrNotice = '<div class="mb-4 px-3 py-2 rounded-xl bg-[var(--content)] text-xs text-[var(--warning)] flex items-center gap-2">'
+        + ICONS.alert
+        + '<span>ไม่มีสาย JR ตลอดเส้นทาง — ช่วงรถไฟเอกชน/ใต้ดินจ่ายเพิ่มประมาณ ' + esc(store, fmtYen(store, route.jrOutOfPocketYen)) + '</span>'
+        + '</div>';
+    }
 
     var timelineHtml = '';
 
@@ -996,212 +959,145 @@
       var legKey = route.id + '-leg-' + i;
       var isExpanded = Boolean(ctx.expandedLegs[legKey]);
       var badgeTextColor = getContrastTextColor(leg.line.color);
-      var legTotalYen = leg.fareYen + leg.expressSurchargeYen;
-      var fromCity = cityMap[leg.fromStation.city];
 
-      // Origin station node (for first leg)
+      // Origin station node
       if (i === 0) {
         timelineHtml += ''
-          + '<div class="flex items-start gap-3">'
-          +   '<div class="flex flex-col items-center w-6 shrink-0 pt-1">'
-          +     '<span class="w-5 h-5 rounded-full border-4 bg-[var(--card)]" style="border-color:' + leg.line.color + ';"></span>'
+          + '<div class="flex items-center gap-3">'
+          +   '<div class="w-5 shrink-0 flex justify-center">'
+          +     '<span class="w-3.5 h-3.5 rounded-full border-[3px] bg-[var(--card)]" style="border-color:' + leg.line.color + ';"></span>'
           +   '</div>'
-          +   '<div class="flex-1 min-w-0 pb-3">'
-          +     '<div class="flex flex-wrap items-center gap-2">'
-          +       '<span class="text-base font-bold text-[var(--foreground)]">' + esc(store, leg.fromStation.nameTh) + '</span>'
-          +       (leg.fromStation.nameJp ? '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, leg.fromStation.nameJp) + '</span>' : '')
-          +       '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">สถานีต้นทาง</span>'
-          +     '</div>'
-          +     '<div class="text-xs text-[var(--muted-foreground)] mt-0.5">'
-          +       esc(store, leg.fromStation.nameEn)
-          +       (fromCity ? ' • ' + esc(store, fromCity.nameTh) : '')
-          +     '</div>'
+          +   '<div class="flex-1 min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">'
+          +     '<span class="text-sm font-semibold text-[var(--foreground)]">' + esc(store, leg.fromStation.nameTh) + '</span>'
+          +     (leg.fromStation.nameJp ? '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, leg.fromStation.nameJp) + '</span>' : '')
           +   '</div>'
           + '</div>';
       }
 
-      // Colored vertical rail leg segment
+      // Expandable intermediate stations list
       var interCount = leg.intermediateStations.length;
       var interListHtml = '';
       if (interCount > 0 && isExpanded) {
-        interListHtml += '<div class="mt-2.5 pl-3 border-l-2 space-y-1.5" style="border-color:' + leg.line.color + ';">';
+        interListHtml += '<div class="mt-2 pl-2.5 border-l border-[var(--border)] space-y-1">';
         for (var s = 0; s < interCount; s++) {
           var midSt = leg.intermediateStations[s];
           interListHtml += ''
-            + '<div class="flex items-center gap-2 text-xs">'
-            +   '<span class="w-2 h-2 rounded-full shrink-0" style="background-color:' + leg.line.color + ';"></span>'
-            +   '<span class="font-medium text-[var(--foreground)]">' + esc(store, midSt.nameTh) + '</span>'
+            + '<div class="flex flex-wrap items-baseline gap-x-1.5 text-xs">'
+            +   '<span class="text-[var(--foreground)]">' + esc(store, midSt.nameTh) + '</span>'
             +   (midSt.nameJp ? '<span class="text-[var(--muted-foreground)]">' + esc(store, midSt.nameJp) + '</span>' : '')
             + '</div>';
         }
         interListHtml += '</div>';
       }
 
-      var notesHtml = '';
-      if (leg.notes.length > 0 || leg.expressSurchargeYen > 0) {
-        notesHtml += '<div class="mt-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] p-2.5 text-xs space-y-1">';
-        if (leg.expressSurchargeYen > 0) {
-          notesHtml += '<div class="flex items-center gap-1.5 font-medium text-[var(--warning)]">'
-            + ICONS.ticket
-            + '<span>ค่าธรรมเนียมขบวนด่วนพิเศษ / จองที่นั่ง: +' + esc(store, fmtYen(store, leg.expressSurchargeYen)) + ' (ค่าโดยสารปกติ ' + esc(store, fmtYen(store, leg.fareYen)) + ')</span>'
-            + '</div>';
-        }
-        for (var n = 0; n < leg.notes.length; n++) {
-          notesHtml += '<div class="text-[var(--muted-foreground)]">• ' + esc(store, leg.notes[n]) + '</div>';
-        }
-        notesHtml += '</div>';
+      var subNoteParts = [];
+      if (leg.expressSurchargeYen > 0) {
+        subNoteParts.push('รวมค่าด่วน/จองที่นั่ง ' + fmtYen(store, leg.expressSurchargeYen));
+      }
+      if (leg.jrPassCovered) {
+        subNoteParts.push('JR Pass');
+      } else if (route.jrPassPartialCovered || (q && q.jrPassOnly)) {
+        subNoteParts.push('บัตร IC ' + fmtYen(store, leg.fareYen + leg.expressSurchargeYen));
       }
 
+      // Colored vertical bar & single-line leg summary
       timelineHtml += ''
         + '<div class="flex items-stretch gap-3">'
-        +   '<div class="flex flex-col items-center w-6 shrink-0">'
-        +     '<div class="w-1.5 flex-1 rounded-full min-h-[72px]" style="background-color:' + leg.line.color + ';"></div>'
+        +   '<div class="w-5 shrink-0 flex justify-center">'
+        +     '<div class="w-1 flex-1 rounded-full my-1 min-h-[36px]" style="background-color:' + leg.line.color + ';"></div>'
         +   '</div>'
-        +   '<div class="flex-1 min-w-0 pb-3">'
-        +     '<div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-3">'
-        +       '<div class="flex flex-wrap items-center justify-between gap-2">'
-        +         '<div class="flex flex-wrap items-center gap-2 min-w-0">'
-        +           '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold shrink-0" style="background-color:' + leg.line.color + ';color:' + badgeTextColor + ';">'
-        +             '[' + esc(store, leg.line.code) + ']'
-        +           '</span>'
-        +           '<span class="text-sm font-semibold text-[var(--foreground)]">' + esc(store, leg.line.nameTh) + '</span>'
-        +           (leg.line.nameEn && leg.line.nameEn !== leg.line.nameTh ? '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, leg.line.nameEn) + '</span>' : '')
-        +         '</div>'
-        +         (leg.jrPassCovered
-                    ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--success)]">' + ICONS.check + 'JR Pass ใช้ได้</span>'
-                    : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--warning)]">ไม่รวม JR Pass (บัตร IC)</span>')
-        +       '</div>'
-        +       '<div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">'
-        +         '<span class="inline-flex items-center gap-1 font-medium text-[var(--foreground)]">' + ICONS.clock + esc(store, formatDurationTh(leg.minutes)) + '</span>'
-        +         '<span>' + leg.stops + ' สถานี</span>'
-        +         '<span class="font-medium text-[var(--foreground)]">' + esc(store, fmtYen(store, legTotalYen)) + ' (' + esc(store, fmtThb(store, legTotalYen, state)) + ')</span>'
-        +         (leg.line.operator ? '<span>• ' + esc(store, leg.line.operator) + '</span>' : '')
-        +       '</div>'
-        +       (interCount > 0
-                  ? '<button type="button" data-action="toggle-stops" data-leg-key="' + esc(store, legKey) + '" '
-                    + 'class="mt-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)] hover:bg-[var(--secondary)]">'
-                    + (isExpanded ? ICONS.chevronUp : ICONS.chevronDown)
-                    + '<span>' + (isExpanded ? 'ซ่อนสถานีระหว่างทาง' : 'ดูสถานีระหว่างทาง') + ' (' + interCount + ' สถานีหลัก)</span>'
-                    + '</button>'
-                  : (leg.stops > 1
-                      ? '<div class="mt-2 text-xs text-[var(--muted-foreground)]">ขบวนตรงผ่าน ' + (leg.stops - 1) + ' สถานีระหว่างทาง</div>'
-                      : ''))
-        +       interListHtml
-        +       notesHtml
+        +   '<div class="flex-1 min-w-0 py-2.5">'
+        +     '<div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">'
+        +       '<span class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold leading-none shrink-0" style="background-color:' + leg.line.color + ';color:' + badgeTextColor + ';">'
+        +         '[' + esc(store, leg.line.code) + ']'
+        +       '</span>'
+        +       '<span class="font-medium text-[var(--foreground)]">' + esc(store, leg.line.nameTh) + '</span>'
+        +       '<span class="text-[var(--muted-foreground)]">· ' + leg.stops + ' สถานี · ' + Math.round(Number(leg.minutes) || 0) + ' นาที</span>'
+        +       (subNoteParts.length > 0
+                  ? '<span class="text-[var(--muted-foreground)]">· ' + esc(store, subNoteParts.join(' · ')) + '</span>'
+                  : '')
         +     '</div>'
+        +     (interCount > 0
+                ? '<button type="button" data-action="toggle-stops" data-leg-key="' + esc(store, legKey) + '" '
+                  + 'class="mt-1.5 inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">'
+                  + (isExpanded ? ICONS.chevronUp : ICONS.chevronDown)
+                  + '<span>' + (isExpanded ? 'ซ่อนสถานีระหว่างทาง' : 'ดูสถานีระหว่างทาง') + ' (' + interCount + ')</span>'
+                  + '</button>'
+                : '')
+        +     interListHtml
         +   '</div>'
         + '</div>';
 
-      // Transfer node between leg i and leg i + 1
+      // Transfer station row OR final destination node
       if (i < route.legs.length - 1) {
-        var nextLeg = route.legs[i + 1];
-        var nextBadgeColor = getContrastTextColor(nextLeg.line.color);
         timelineHtml += ''
-          + '<div class="flex items-start gap-3">'
-          +   '<div class="flex flex-col items-center w-6 shrink-0 pt-1">'
-          +     '<span class="w-5 h-5 rounded-full border-2 border-[var(--warning)] bg-[var(--card)] flex items-center justify-center text-[var(--warning)]">'
-          +       '<span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>'
-          +     '</span>'
+          + '<div class="flex items-start gap-3 py-0.5">'
+          +   '<div class="w-5 shrink-0 flex justify-center pt-1">'
+          +     '<span class="w-3.5 h-3.5 rounded-full border-2 border-[var(--muted-foreground)] bg-[var(--card)]"></span>'
           +   '</div>'
-          +   '<div class="flex-1 min-w-0 pb-3">'
-          +     '<div class="rounded-xl bg-[var(--card)] border border-dashed border-[var(--warning)] p-3">'
-          +       '<div class="flex flex-wrap items-center justify-between gap-2">'
-          +         '<div class="flex flex-wrap items-center gap-1.5">'
-          +           '<span class="text-sm font-bold text-[var(--foreground)]">' + esc(store, leg.toStation.nameTh) + '</span>'
-          +           (leg.toStation.nameJp ? '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, leg.toStation.nameJp) + '</span>' : '')
-          +         '</div>'
-          +         '<span class="inline-flex items-center gap-1 text-xs font-medium text-[var(--warning)]">'
-          +           ICONS.walk
-          +           'เปลี่ยนขบวนประมาณ ' + TRANSFER_MINUTES + ' นาที'
-          +         '</span>'
-          +       '</div>'
-          +       '<div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">'
-          +         '<span>เปลี่ยนขบวนที่สถานี ' + esc(store, leg.toStation.nameTh) + ' จาก</span>'
-          +         '<span class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background-color:' + leg.line.color + ';color:' + badgeTextColor + ';">' + esc(store, leg.line.code) + '</span>'
-          +         '<span>→</span>'
-          +         '<span class="px-1.5 py-0.5 rounded text-xs font-semibold" style="background-color:' + nextLeg.line.color + ';color:' + nextBadgeColor + ';">' + esc(store, nextLeg.line.code) + '</span>'
-          +         '<span class="text-[var(--foreground)] font-medium">' + esc(store, nextLeg.line.nameTh) + '</span>'
-          +       '</div>'
+          +   '<div class="flex-1 min-w-0">'
+          +     '<div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">'
+          +       '<span class="text-sm font-semibold text-[var(--foreground)]">' + esc(store, leg.toStation.nameTh) + '</span>'
+          +       (leg.toStation.nameJp ? '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, leg.toStation.nameJp) + '</span>' : '')
+          +     '</div>'
+          +     '<div class="mt-0.5 inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)]">'
+          +       ICONS.walk
+          +       '<span>เปลี่ยนขบวน ~' + TRANSFER_MINUTES + ' นาที</span>'
           +     '</div>'
           +   '</div>'
           + '</div>';
       } else {
-        // Final arrival station node
-        var toCity = cityMap[leg.toStation.city];
         timelineHtml += ''
-          + '<div class="flex items-start gap-3">'
-          +   '<div class="flex flex-col items-center w-6 shrink-0 pt-1">'
-          +     '<span class="w-5 h-5 rounded-full border-4 bg-[var(--success)]" style="border-color:' + leg.line.color + ';"></span>'
+          + '<div class="flex items-center gap-3">'
+          +   '<div class="w-5 shrink-0 flex justify-center">'
+          +     '<span class="w-3.5 h-3.5 rounded-full border-[3px]" style="border-color:' + leg.line.color + ';background-color:' + leg.line.color + ';"></span>'
           +   '</div>'
-          +   '<div class="flex-1 min-w-0">'
-          +     '<div class="flex flex-wrap items-center gap-2">'
-          +       '<span class="text-base font-bold text-[var(--foreground)]">' + esc(store, leg.toStation.nameTh) + '</span>'
-          +       (leg.toStation.nameJp ? '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, leg.toStation.nameJp) + '</span>' : '')
-          +       '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--success)]">ถึงสถานีปลายทาง</span>'
-          +     '</div>'
-          +     '<div class="text-xs text-[var(--muted-foreground)] mt-0.5">'
-          +       esc(store, leg.toStation.nameEn)
-          +       (toCity ? ' • ' + esc(store, toCity.nameTh) : '')
-          +     '</div>'
+          +   '<div class="flex-1 min-w-0 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">'
+          +     '<span class="text-sm font-semibold text-[var(--foreground)]">' + esc(store, leg.toStation.nameTh) + '</span>'
+          +     (leg.toStation.nameJp ? '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, leg.toStation.nameJp) + '</span>' : '')
           +   '</div>'
           + '</div>';
       }
     }
 
-    var jrSummaryBox = '';
+    var jrHeaderTag = '';
     if (route.jrPassFullCovered) {
-      jrSummaryBox = '<div class="mt-3 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs text-[var(--success)] flex items-center gap-2">'
-        + ICONS.check
-        + '<span>เส้นทางนี้ใช้ <strong>JR Pass</strong> ครอบคลุมได้ตลอดสาย (หากมี JR Pass ไม่ต้องจ่ายเพิ่ม)</span>'
-        + '</div>';
+      jrHeaderTag = '<span class="text-[var(--success)] font-medium">· ใช้ JR Pass ได้</span>';
     } else if (route.jrPassPartialCovered) {
-      jrSummaryBox = '<div class="mt-3 rounded-xl bg-[var(--content)] border border-[var(--border)] px-3 py-2 text-xs text-[var(--warning)] flex items-center gap-2">'
-        + ICONS.alert
-        + '<span>ใช้ JR Pass ได้บางช่วง — หากมี JR Pass จ่ายเพิ่มเฉพาะช่วงเอกชน/รถไฟใต้ดินประมาณ <strong>' + esc(store, fmtYen(store, route.jrOutOfPocketYen)) + '</strong> (' + esc(store, fmtThb(store, route.jrOutOfPocketYen, state)) + ')</span>'
-        + '</div>';
+      jrHeaderTag = '<span class="text-[var(--warning)] font-medium">· JR Pass บางช่วง</span>';
     }
 
     return ''
       + '<section class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5">'
-      +   '<div class="flex flex-wrap items-start justify-between gap-3 pb-4 mb-4 border-b border-[var(--border)]">'
-      +     '<div>'
-      +       '<div class="flex flex-wrap items-center gap-2">'
-      +         '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">' + esc(store, route.labelTh) + '</span>'
-      +         '<h3 class="text-base font-bold text-[var(--foreground)]">' + esc(store, originStation.nameTh) + ' → ' + esc(store, destStation.nameTh) + '</h3>'
-      +       '</div>'
-      +       '<p class="text-xs text-[var(--muted-foreground)] mt-1">'
-      +         'รวมเวลา ' + esc(store, formatDurationTh(route.totalMinutes))
-      +         (route.transfers > 0 ? ' (นั่งรถ ' + route.rideMinutes + ' นาที + เปลี่ยนขบวน ' + route.transferMinutes + ' นาที)' : ' (ไม่ต้องเปลี่ยนขบวน)')
+      +   '<div class="flex flex-wrap items-baseline justify-between gap-2 pb-3.5 mb-4 border-b border-[var(--border)]">'
+      +     '<div class="min-w-0">'
+      +       '<h3 class="text-sm font-semibold text-[var(--foreground)] truncate">' + esc(store, originStation.nameTh) + ' → ' + esc(store, destStation.nameTh) + '</h3>'
+      +       '<p class="text-xs text-[var(--muted-foreground)] mt-0.5">'
+      +         'เวลา ' + esc(store, formatDurationTh(route.totalMinutes)) + ' · ' + esc(store, transferSummary) + ' ' + jrHeaderTag
       +       '</p>'
       +     '</div>'
-      +     '<div class="text-left sm:text-right">'
-      +       '<div class="text-lg font-bold text-[var(--foreground)]">' + esc(store, fmtYen(store, totalCost)) + '</div>'
-      +       '<div class="text-xs text-[var(--muted-foreground)]">ประมาณ ' + esc(store, fmtThb(store, totalCost, state))
-      +         (route.totalExpressYen > 0 ? ' • รวมค่าด่วน ' + esc(store, fmtYen(store, route.totalExpressYen)) : '')
-      +       '</div>'
+      +     '<div class="text-right shrink-0">'
+      +       '<span class="text-base font-bold text-[var(--foreground)]">' + esc(store, fmtYen(store, totalCost)) + '</span>'
+      +       '<span class="ml-1 text-xs text-[var(--muted-foreground)]">(' + esc(store, fmtThb(store, totalCost, state)) + ')</span>'
       +     '</div>'
       +   '</div>'
-      +   '<div class="py-1">' + timelineHtml + '</div>'
-      +   jrSummaryBox
-      +   '<div class="mt-5 pt-4 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-3 gap-2.5">'
+      +   jrNotice
+      +   '<div class="py-0.5">' + timelineHtml + '</div>'
+      +   '<div class="mt-4 pt-3.5 border-t border-[var(--border)] flex flex-wrap items-center gap-2">'
       +     '<button type="button" data-action="add-to-itinerary" data-route-id="' + esc(store, route.id) + '" '
-      +       'class="inline-flex items-center justify-center gap-2 min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">'
-      +       ICONS.calendarPlus
-      +       '<span class="truncate">เพิ่มการเดินทางลงแผนทริป</span>'
+      +       'class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">'
+      +       '<span>+ เพิ่มลงแผนทริป</span>'
       +     '</button>'
       +     '<button type="button" data-action="log-expense" data-route-id="' + esc(store, route.id) + '" '
-      +       'class="inline-flex items-center justify-center gap-2 min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">'
+      +       'class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-[var(--foreground)] text-xs font-medium transition-colors">'
       +       ICONS.wallet
-      +       '<span class="truncate">บันทึกค่ารถไฟลงค่าใช้จ่าย</span>'
+      +       '<span>จดค่ารถไฟ</span>'
       +     '</button>'
       +     '<a href="' + esc(store, mapsUrl) + '" target="_blank" rel="noopener noreferrer" '
-      +       'class="inline-flex items-center justify-center gap-2 min-h-[42px] px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] text-xs font-semibold hover:bg-[var(--secondary)] transition-colors">'
+      +       'class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs font-medium transition-colors sm:ml-auto">'
       +       ICONS.mapExternal
-      +       '<span class="truncate">เปิดเส้นทางใน Google Maps</span>'
+      +       '<span>Google Maps</span>'
       +     '</a>'
-      +   '</div>'
-      +   '<div class="mt-2 text-xs text-[var(--muted-foreground)] text-center sm:text-left">'
-      +     'ปุ่มเพิ่มลงแผนทริปจะบันทึกเข้าสู่: <span class="font-medium text-[var(--foreground)]">' + esc(store, dayLabel) + '</span>'
       +   '</div>'
       + '</section>';
   }
@@ -1369,7 +1265,6 @@
   function handleAddToItinerary(ctx, routeId) {
     var store = ctx.store;
     var state = ctx.state;
-    var data = ctx.data;
     var route = findActiveRouteById(ctx, routeId);
     if (!route || !store || typeof store.addStop !== 'function') return;
 
@@ -1405,12 +1300,12 @@
       addressJp: dest.nameJp || dest.nameEn,
       lat: dest.lat,
       lng: dest.lng,
-      notes: linesSummary + ' • ' + (route.transfers === 0 ? 'ต่อเดียว' : 'เปลี่ยนขบวน ' + route.transfers + ' ครั้ง') + (route.jrPassFullCovered ? ' • ใช้ JR Pass ได้' : ''),
+      notes: linesSummary + ' • ' + (route.transfers === 0 ? 'ต่อเดียวถึง' : 'เปลี่ยน ' + route.transfers + ' ครั้ง') + (route.jrPassFullCovered ? ' • JR Pass' : ''),
       visited: false,
     });
 
     if (typeof store.showToast === 'function') {
-      store.showToast('เพิ่มการเดินทางลงใน "' + (selectedDay.title || selectedDay.id) + '" แล้ว', 'success');
+      store.showToast('เพิ่มลงใน "' + (selectedDay.title || 'วันที่ 1') + '" แล้ว', 'success');
     }
   }
 
@@ -1456,8 +1351,6 @@
 
     var q = getTrainQuery(state, data);
     var stationById = getStationMap(data);
-    var cityMap = getCityMap(data);
-    var railLines = (data && data.RAIL_LINES) ? data.RAIL_LINES : {};
     var popularRoutes = (data && Array.isArray(data.POPULAR_ROUTES)) ? data.POPULAR_ROUTES : [];
 
     var originStation = stationById[q.fromId] || null;
@@ -1490,11 +1383,11 @@
       }
     }
 
-    // Mode pills
+    // Segmented mode pills
     var modeOptions = [
-      { id: 'fastest', labelTh: 'เร็วที่สุด' },
-      { id: 'cheapest', labelTh: 'ประหยัดที่สุด' },
-      { id: 'fewest-transfers', labelTh: 'เปลี่ยนขบวนน้อยสุด' },
+      { id: 'fastest', labelTh: 'เร็วสุด' },
+      { id: 'cheapest', labelTh: 'ประหยัดสุด' },
+      { id: 'fewest-transfers', labelTh: 'เปลี่ยนขบวนน้อย' },
     ];
     var modePillsHtml = '';
     for (var m = 0; m < modeOptions.length; m++) {
@@ -1502,15 +1395,15 @@
       var isModeActive = q.mode === opt.id;
       modePillsHtml += ''
         + '<button type="button" data-action="set-mode" data-mode="' + opt.id + '" '
-        + 'class="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors '
+        + 'class="px-2.5 py-1 rounded-full text-xs transition-colors '
         + (isModeActive
-            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-            : 'bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--secondary)]') + '">'
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold'
+            : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium') + '">'
         + esc(store, opt.labelTh)
         + '</button>';
     }
 
-    // Popular routes chips
+    // Single-line horizontal scroll of popular routes
     var popularHtml = '';
     if (popularRoutes.length > 0) {
       var chips = '';
@@ -1519,18 +1412,16 @@
         var isPicked = pr.fromId === q.fromId && pr.toId === q.toId;
         chips += ''
           + '<button type="button" data-action="pick-popular" data-from-id="' + esc(store, pr.fromId) + '" data-to-id="' + esc(store, pr.toId) + '" '
-          + 'class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors '
+          + 'class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs transition-colors '
           + (isPicked
-              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
-              : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]') + '">'
-          +   ICONS.spark
-          +   '<span>' + esc(store, pr.labelTh) + '</span>'
+              ? 'bg-[var(--secondary)] text-[var(--foreground)] font-medium border border-[var(--primary)]'
+              : 'bg-[var(--content)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-transparent') + '">'
+          +   esc(store, pr.labelTh)
           + '</button>';
       }
       popularHtml = ''
-        + '<div class="mt-4 pt-3.5 border-t border-[var(--border)]">'
-        +   '<div class="text-xs font-medium text-[var(--muted-foreground)] mb-2">เส้นทางยอดฮิต (กดเลือกทันที)</div>'
-        +   '<div class="flex flex-wrap gap-2">' + chips + '</div>'
+        + '<div class="mt-3 pt-2.5 border-t border-[var(--border)] min-w-0 overflow-hidden">'
+        +   '<div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" style="scrollbar-width:none;">' + chips + '</div>'
         + '</div>';
     }
 
@@ -1539,16 +1430,15 @@
     if (!originStation || !destStation) {
       resultsHtml = ''
         + '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-6 text-center">'
-        +   '<div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] mb-2">' + ICONS.train + '</div>'
-        +   '<h3 class="text-sm font-bold text-[var(--foreground)]">เลือกสถานีต้นทางและปลายทาง</h3>'
-        +   '<p class="text-xs text-[var(--muted-foreground)] mt-1">พิมพ์ค้นหาสถานีเป็นภาษาไทย อังกฤษ หรือญี่ปุ่น หรือเลือกจากเส้นทางยอดฮิตด้านบน</p>'
+        +   '<div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[var(--content)] text-[var(--muted-foreground)] mb-2">' + ICONS.train + '</div>'
+        +   '<p class="text-sm font-medium text-[var(--foreground)]">เลือกสถานีต้นทางและปลายทาง</p>'
+        +   '<p class="text-xs text-[var(--muted-foreground)] mt-0.5">ค้นหาเป็นภาษาไทย อังกฤษ หรือญี่ปุ่น</p>'
         + '</div>';
     } else if (originStation.id === destStation.id) {
       resultsHtml = ''
         + '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-6 text-center">'
-        +   '<div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--secondary)] text-[var(--warning)] mb-2">' + ICONS.alert + '</div>'
-        +   '<h3 class="text-sm font-bold text-[var(--foreground)]">สถานีต้นทางและปลายทางเดียวกัน (' + esc(store, originStation.nameTh) + ')</h3>'
-        +   '<p class="text-xs text-[var(--muted-foreground)] mt-1">กรุณาเลือกสถานีปลายทางอื่น หรือกดเลือกเส้นทางยอดฮิตด้านบนเพื่อคำนวณเส้นทางรถไฟ</p>'
+        +   '<p class="text-sm font-medium text-[var(--foreground)]">ต้นทางและปลายทางเป็นสถานีเดียวกัน (' + esc(store, originStation.nameTh) + ')</p>'
+        +   '<p class="text-xs text-[var(--muted-foreground)] mt-1">กรุณาเลือกสถานีปลายทางอื่น</p>'
         + '</div>';
     } else if (routes.length === 0) {
       var fallbackMaps = 'https://www.google.com/maps/dir/?api=1&origin='
@@ -1557,83 +1447,53 @@
         + '&travelmode=transit';
       resultsHtml = ''
         + '<div class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-6 text-center">'
-        +   '<div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[var(--secondary)] text-[var(--warning)] mb-2">' + ICONS.alert + '</div>'
-        +   '<h3 class="text-sm font-bold text-[var(--foreground)]">ไม่พบเส้นทางรถไฟที่เชื่อมต่อในระบบ</h3>'
-        +   '<p class="text-xs text-[var(--muted-foreground)] mt-1">ระหว่าง ' + esc(store, originStation.nameTh) + ' และ ' + esc(store, destStation.nameTh) + ' ยังไม่มีเส้นทางเชื่อมต่อโดยตรง คุณสามารถตรวจสอบผ่าน Google Maps ได้</p>'
+        +   '<p class="text-sm font-medium text-[var(--foreground)]">ไม่พบเส้นทางรถไฟในระบบ</p>'
+        +   '<p class="text-xs text-[var(--muted-foreground)] mt-1">' + esc(store, originStation.nameTh) + ' → ' + esc(store, destStation.nameTh) + '</p>'
         +   '<a href="' + esc(store, fallbackMaps) + '" target="_blank" rel="noopener noreferrer" '
-        +     'class="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">'
-        +     ICONS.mapExternal + '<span>เปิดใน Google Maps</span>'
+        +     'class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">'
+        +     ICONS.mapExternal + '<span>Google Maps</span>'
         +   '</a>'
         + '</div>';
     } else {
-      var jrWarningBanner = '';
-      if (q.jrPassOnly && activeRoute && activeRoute.jrPassFallback) {
-        jrWarningBanner = ''
-          + '<div class="rounded-2xl bg-[var(--card)] border border-[var(--warning)] p-3.5 flex items-start gap-2.5 text-xs">'
-          +   '<span class="text-[var(--warning)] mt-0.5">' + ICONS.alert + '</span>'
-          +   '<div>'
-          +     '<div class="font-bold text-[var(--warning)]">ไม่มีเส้นทางที่ใช้ JR Pass ได้ 100% ระหว่างสองสถานีนี้</div>'
-          +     '<div class="text-[var(--muted-foreground)] mt-0.5">ระบบได้เลือกเส้นทางที่ใช้สาย JR มากที่สุด และแสดงเครื่องหมายสีส้มในขบวนรถไฟใต้ดิน/เอกชนที่ต้องชำระเพิ่มด้วยบัตร IC (Suica / PASMO / ICOCA)</div>'
-          +   '</div>'
-          + '</div>';
-      }
-
-      var cardsHtml = '';
+      var tabsHtml = '';
       for (var rIdx = 0; rIdx < routes.length; rIdx++) {
-        cardsHtml += renderRouteSummaryCard(routes[rIdx], routes[rIdx].id === activeRoute.id, store, state);
+        tabsHtml += renderRouteOptionTab(routes[rIdx], routes[rIdx].id === activeRoute.id, store, state);
       }
-
-      var gridCols = routes.length === 1 ? 'grid-cols-1' : (routes.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3');
 
       resultsHtml = ''
-        + jrWarningBanner
-        + '<div>'
-        +   '<div class="flex items-center justify-between gap-2 mb-2.5">'
-        +     '<h2 class="text-sm font-bold text-[var(--foreground)]">พบ ' + routes.length + ' เส้นทางแนะนำ</h2>'
-        +     '<span class="text-xs text-[var(--muted-foreground)]">แตะการ์ดเพื่อดูรายละเอียดสายรถไฟ</span>'
-        +   '</div>'
-        +   '<div class="grid ' + gridCols + ' gap-3">' + cardsHtml + '</div>'
+        + '<div class="min-w-0 overflow-hidden">'
+        +   '<div class="flex items-stretch gap-2 overflow-x-auto pb-0.5" style="scrollbar-width:none;">' + tabsHtml + '</div>'
         + '</div>'
-        + renderTrainTimeline(ctx, activeRoute, originStation, destStation);
+        + renderTrainTimeline(ctx, activeRoute, originStation, destStation, q);
     }
 
     container.innerHTML = ''
-      + '<div class="space-y-4">'
-      +   '<section class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4 sm:p-5">'
-      +     '<div class="flex flex-wrap items-center justify-between gap-2 mb-4">'
-      +       '<div class="flex items-center gap-2">'
-      +         '<span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)]">' + ICONS.train + '</span>'
-      +         '<div>'
-      +           '<h1 class="text-base font-bold text-[var(--foreground)]">ค้นหาเส้นทางรถไฟญี่ปุ่น</h1>'
-      +           '<p class="text-xs text-[var(--muted-foreground)]">คำนวณเวลา ค่าโดยสาร การเปลี่ยนขบวน และสายที่ใช้ JR Pass ได้</p>'
-      +         '</div>'
-      +       '</div>'
-      +     '</div>'
-      +     '<div class="flex flex-col md:flex-row items-stretch md:items-start gap-3">'
-      +       renderStationCombobox(ctx, 'from', 'สถานีต้นทาง', originStation, cityMap, railLines)
-      +       '<div class="flex items-center justify-center md:pt-6 shrink-0">'
-      +         '<button type="button" data-action="swap-stations" aria-label="สลับต้นทาง-ปลายทาง" title="สลับต้นทาง-ปลายทาง" '
-      +           'class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">'
+      + '<div class="space-y-3">'
+      +   '<section class="rounded-2xl bg-[var(--card)] border border-[var(--card-border)] p-4">'
+      +     '<div class="flex flex-col md:flex-row md:items-center gap-2">'
+      +       renderStationCombobox(ctx, 'from', 'ต้นทาง', originStation)
+      +       '<div class="flex items-center justify-center shrink-0">'
+      +         '<button type="button" data-action="swap-stations" aria-label="สลับสถานีต้นทางและปลายทาง" title="สลับ" '
+      +           'class="inline-flex items-center justify-center gap-1.5 h-9 px-3 md:w-9 md:px-0 rounded-full bg-[var(--content)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">'
       +           ICONS.swap
-      +           '<span class="md:hidden">สลับต้นทาง-ปลายทาง</span>'
+      +           '<span class="md:hidden">สลับ</span>'
       +         '</button>'
       +       '</div>'
-      +       renderStationCombobox(ctx, 'to', 'สถานีปลายทาง', destStation, cityMap, railLines)
+      +       renderStationCombobox(ctx, 'to', 'ปลายทาง', destStation)
       +     '</div>'
-      +     '<div class="mt-4 pt-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">'
-      +       '<div class="flex flex-wrap items-center gap-1.5">'
-      +         '<span class="text-xs font-medium text-[var(--muted-foreground)] mr-1">เรียงตาม:</span>'
+      +     '<div class="mt-3 flex flex-wrap items-center justify-between gap-2">'
+      +       '<div class="inline-flex flex-wrap items-center p-0.5 rounded-full bg-[var(--content)] border border-[var(--border)]">'
       +         modePillsHtml
       +       '</div>'
       +       '<button type="button" role="switch" aria-checked="' + (q.jrPassOnly ? 'true' : 'false') + '" data-action="toggle-jr-pass" '
-      +         'class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors '
+      +         'class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border transition-colors '
       +         (q.jrPassOnly
-                  ? 'bg-[var(--card)] border-[var(--success)] text-[var(--success)]'
-                  : 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]') + '">'
-      +         '<span class="w-7 h-4 rounded-full relative inline-flex items-center transition-colors ' + (q.jrPassOnly ? 'bg-[var(--success)]' : 'bg-[var(--border)]') + '">'
-      +           '<span class="w-3 h-3 rounded-full bg-[var(--card)] transition-transform ' + (q.jrPassOnly ? 'translate-x-3.5' : 'translate-x-0.5') + '"></span>'
-      +         '</span>'
-      +         '<span>เน้นเส้นทางที่ใช้ JR Pass ได้</span>'
+                  ? 'bg-[var(--secondary)] border-[var(--success)] text-[var(--success)] font-semibold'
+                  : 'bg-[var(--content)] hover:bg-[var(--secondary)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium') + '">'
+      +         (q.jrPassOnly
+                  ? ICONS.check
+                  : '<span class="w-2 h-2 rounded-full bg-[var(--border)]"></span>')
+      +         '<span>JR Pass</span>'
       +       '</button>'
       +     '</div>'
       +     popularHtml

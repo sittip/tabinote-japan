@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
 
-  const STORAGE_KEY = 'tabinote_japan_v1';
+  const STORAGE_KEY = 'tabinote_japan_v2';
+  const LEGACY_STORAGE_KEYS = ['tabinote_japan_v1'];
 
   function getDataRef(explicitData) {
     if (explicitData) return explicitData;
@@ -40,14 +41,25 @@
   }
 
   function createStore(explicitData) {
+    const fallbackStarterTrip = {
+      id: 'trip-default',
+      title: 'ทริปญี่ปุ่นของฉัน',
+      startDate: '',
+      budgetYen: 0,
+      exchangeRate: 0.23,
+      days: [
+        { id: 'day-1', dayNumber: 1, title: 'วันที่ 1', city: 'tokyo', date: '', stops: [] }
+      ]
+    };
     const data = getDataRef(explicitData) || {
       DEFAULT_EXCHANGE_RATE: 0.23,
-      SAMPLE_TRIP: { title: 'ทริปญี่ปุ่น', startDate: '2026-04-10', budgetYen: 150000, exchangeRate: 0.23, days: [] },
+      DEFAULT_TRIP: fallbackStarterTrip,
+      SAMPLE_TRIP: fallbackStarterTrip,
       SAMPLE_EXPENSES: []
     };
 
     function buildDefaultState() {
-      const trip = deepClone(data.SAMPLE_TRIP);
+      const trip = deepClone(data.DEFAULT_TRIP || data.SAMPLE_TRIP || fallbackStarterTrip);
       const expenses = deepClone(data.SAMPLE_EXPENSES || []);
       const firstDayId = trip.days && trip.days.length ? trip.days[0].id : null;
       return {
@@ -56,7 +68,7 @@
         expenses: expenses,
         selectedDayId: firstDayId,
         navTargetPlaceId: 'sensoji',
-        navOriginPlaceId: 'shinjuku',
+        navOriginPlaceId: '',
         trainQuery: {
           fromId: 'nrt',
           toId: 'shinjuku',
@@ -71,6 +83,11 @@
       const defaults = buildDefaultState();
       try {
         if (typeof window === 'undefined' || !window.localStorage) return defaults;
+        LEGACY_STORAGE_KEYS.forEach(function (legacyKey) {
+          try {
+            window.localStorage.removeItem(legacyKey);
+          } catch (_) {}
+        });
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaults;
         const parsed = JSON.parse(raw);
@@ -91,7 +108,9 @@
           expenses: expenses,
           selectedDayId: selectedDayId,
           navTargetPlaceId: parsed.navTargetPlaceId || defaults.navTargetPlaceId,
-          navOriginPlaceId: parsed.navOriginPlaceId || defaults.navOriginPlaceId,
+          navOriginPlaceId: typeof parsed.navOriginPlaceId === 'string'
+            ? parsed.navOriginPlaceId
+            : defaults.navOriginPlaceId,
           trainQuery: Object.assign({}, defaults.trainQuery, parsed.trainQuery || {}),
           expenseDraft: null
         };
@@ -163,7 +182,7 @@
 
       if (targetTab === 'navigation') {
         if (p.placeId) patch.navTargetPlaceId = p.placeId;
-        if (p.originPlaceId) patch.navOriginPlaceId = p.originPlaceId;
+        if (p.originPlaceId !== undefined) patch.navOriginPlaceId = p.originPlaceId;
         if (p.dayId) patch.selectedDayId = p.dayId;
       } else if (targetTab === 'trains') {
         const nextQuery = Object.assign({}, state.trainQuery);
@@ -335,9 +354,13 @@
 
     // Days CRUD
     function computeDateOffset(startDateStr, offsetDays) {
+      if (!startDateStr || typeof startDateStr !== 'string') return '';
+      const trimmed = startDateStr.trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return '';
       try {
-        const parts = String(startDateStr || '2026-04-10').split('-').map(Number);
-        const dt = new Date(Date.UTC(parts[0] || 2026, (parts[1] || 4) - 1, (parts[2] || 10) + offsetDays));
+        const parts = trimmed.split('-').map(Number);
+        const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + (Number(offsetDays) || 0)));
+        if (Number.isNaN(dt.getTime())) return '';
         return dt.toISOString().slice(0, 10);
       } catch (_) {
         return '';
@@ -349,7 +372,7 @@
       const newDay = {
         id: genId('day'),
         dayNumber: nextNum,
-        title: (title && String(title).trim()) || ('เที่ยววันที่ ' + nextNum),
+        title: (title && String(title).trim()) || ('วันที่ ' + nextNum),
         city: city || 'tokyo',
         date: computeDateOffset(state.trip.startDate, nextNum - 1),
         stops: []
@@ -398,6 +421,9 @@
     function updateTripMeta(patch) {
       if (!patch || typeof patch !== 'object') return;
       const nextTrip = Object.assign({}, state.trip, patch);
+      if (patch.title !== undefined) {
+        nextTrip.title = String(patch.title || '').trim() || 'ทริปญี่ปุ่นของฉัน';
+      }
       if (patch.budgetYen !== undefined) {
         nextTrip.budgetYen = Math.max(0, Math.round(Number(patch.budgetYen) || 0));
       }
@@ -407,10 +433,12 @@
           nextTrip.exchangeRate = Number(parsedRate.toFixed(4));
         }
       }
-      if (patch.startDate) {
+      if (patch.startDate !== undefined) {
+        const cleanDate = typeof patch.startDate === 'string' ? patch.startDate.trim() : '';
+        nextTrip.startDate = /^\d{4}-\d{2}-\d{2}$/.test(cleanDate) ? cleanDate : '';
         nextTrip.days = nextTrip.days.map(function (d, idx) {
           return Object.assign({}, d, {
-            date: computeDateOffset(patch.startDate, idx)
+            date: computeDateOffset(nextTrip.startDate, idx)
           });
         });
       }
@@ -422,7 +450,7 @@
       state = defaults;
       persist();
       notify();
-      showToast('รีเซ็ตข้อมูลตัวอย่างเรียบร้อยแล้ว', 'success');
+      showToast('ล้างข้อมูลและเริ่มทริปใหม่แล้ว', 'success');
       return state;
     }
 
@@ -430,7 +458,7 @@
       return JSON.stringify(
         {
           app: 'TabiNote Japan',
-          version: 1,
+          version: 2,
           exportedAt: new Date().toISOString(),
           trip: state.trip,
           expenses: state.expenses
@@ -452,13 +480,24 @@
         const expenses = Array.isArray(parsed.expenses) ? parsed.expenses : [];
         const nextTrip = Object.assign(
           {
+            id: 'trip-default',
             title: 'ทริปญี่ปุ่นของฉัน',
-            startDate: '2026-04-10',
-            budgetYen: 150000,
+            startDate: '',
+            budgetYen: 0,
             exchangeRate: data.DEFAULT_EXCHANGE_RATE || 0.23
           },
           parsed.trip
         );
+        const cleanStart = typeof nextTrip.startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(nextTrip.startDate.trim())
+          ? nextTrip.startDate.trim()
+          : '';
+        nextTrip.startDate = cleanStart;
+        nextTrip.days = nextTrip.days.map(function (d, idx) {
+          return Object.assign({}, d, {
+            dayNumber: idx + 1,
+            date: cleanStart ? computeDateOffset(cleanStart, idx) : (d.date || '')
+          });
+        });
         setState({
           trip: nextTrip,
           expenses: expenses,
@@ -486,14 +525,6 @@
       if (!container) return;
 
       const kind = type || 'info';
-      const toneClass = kind === 'success'
-        ? 'border-[var(--success)] text-[var(--foreground)]'
-        : kind === 'warning'
-          ? 'border-[var(--warning)] text-[var(--foreground)]'
-          : kind === 'error'
-            ? 'border-[var(--error)] text-[var(--foreground)]'
-            : 'border-[var(--primary)] text-[var(--foreground)]';
-
       const dotColor = kind === 'success'
         ? 'bg-[var(--success)]'
         : kind === 'warning'
@@ -503,9 +534,9 @@
             : 'bg-[var(--primary)]';
 
       const toast = document.createElement('div');
-      toast.className = 'tabi-toast pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[var(--card)] border ' + toneClass + ' shadow-lg text-xs font-medium max-w-xs sm:max-w-sm';
+      toast.className = 'tabi-toast pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shadow-md text-xs font-medium max-w-xs sm:max-w-sm';
       toast.innerHTML =
-        '<span class="w-2 h-2 rounded-full shrink-0 ' + dotColor + '"></span>' +
+        '<span class="w-1.5 h-1.5 rounded-full shrink-0 ' + dotColor + '"></span>' +
         '<span class="leading-snug break-words">' + escapeHtml(msg) + '</span>';
 
       container.appendChild(toast);
@@ -514,7 +545,7 @@
         setTimeout(function () {
           if (toast.parentNode) toast.parentNode.removeChild(toast);
         }, 220);
-      }, 3000);
+      }, 2800);
     }
 
     return {
@@ -534,6 +565,7 @@
       deleteDay: deleteDay,
       updateTripMeta: updateTripMeta,
       resetDemoData: resetDemoData,
+      resetTrip: resetDemoData,
       exportBackupJson: exportBackupJson,
       importBackupJson: importBackupJson,
       formatYen: formatYen,

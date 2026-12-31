@@ -21,15 +21,15 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Clean custom scrollbars for horizontal day/city strips */
+/* Clean custom scrollbars for horizontal strips */
 .tabi-scroll-x {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
 
 .tabi-scroll-x::-webkit-scrollbar {
-  height: 5px;
-  width: 5px;
+  height: 4px;
+  width: 4px;
 }
 
 .tabi-scroll-x::-webkit-scrollbar-track {
@@ -54,40 +54,48 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 1.5px solid var(--primary);
   outline-offset: 2px;
 }
 
-/* Subtle Japanese travel-journal card accent */
+/* Minimal hairline travel card */
 .tabi-card {
   background-color: var(--card);
   border: 1px solid var(--card-border);
-  border-radius: 0.875rem;
+  border-radius: 0.75rem;
 }
 
+/* Minimal desktop pill navigation */
 .tabi-nav-btn {
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .tabi-nav-btn[data-active="true"] {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  border-color: var(--primary);
+  background-color: var(--card);
+  color: var(--foreground);
+  border-color: var(--card-border);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.tabi-nav-btn[data-active="true"] svg {
+  color: var(--primary);
 }
 
 .tabi-nav-btn[data-active="false"] {
   background-color: transparent;
   color: var(--muted-foreground);
+  border-color: transparent;
 }
 
 .tabi-nav-btn[data-active="false"]:hover {
   background-color: var(--secondary);
-  color: var(--secondary-foreground);
+  color: var(--foreground);
 }
 
 /* Mobile bottom navigation active indicator */
 .tabi-mobile-nav-btn {
-  transition: color 150ms ease, background-color 150ms ease;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
 .tabi-mobile-nav-btn[data-active="true"] {
@@ -103,7 +111,7 @@ textarea:focus-visible {
 @keyframes tabiToastIn {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.97);
+    transform: translateY(8px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -118,16 +126,16 @@ textarea:focus-visible {
   }
   to {
     opacity: 0;
-    transform: translateY(6px) scale(0.97);
+    transform: translateY(4px) scale(0.98);
   }
 }
 
 .tabi-toast {
-  animation: tabiToastIn 180ms ease-out forwards;
+  animation: tabiToastIn 160ms ease-out forwards;
 }
 
 .tabi-toast-leave {
-  animation: tabiToastOut 200ms ease-in forwards;
+  animation: tabiToastOut 180ms ease-in forwards;
 }
 
 /* Modal backdrop transition */
@@ -137,12 +145,12 @@ textarea:focus-visible {
 }
 
 .tabi-modal-backdrop {
-  animation: tabiFadeIn 150ms ease-out;
-  background-color: rgba(15, 23, 42, 0.55);
+  animation: tabiFadeIn 140ms ease-out;
+  background-color: rgba(9, 9, 11, 0.45);
   backdrop-filter: blur(2px);
 }
 
 /* Safe area spacing for mobile sticky bottom bar */
 .tabi-safe-bottom {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
 }

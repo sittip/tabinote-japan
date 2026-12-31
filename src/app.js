@@ -4,32 +4,32 @@
   const TABS = [
     {
       id: 'itinerary',
-      labelTh: 'แผนทริปแต่ละวัน',
+      labelTh: 'แผนทริป',
       shortTh: 'แผนทริป',
-      icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>'
+      icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
     },
     {
       id: 'navigation',
-      labelTh: 'นำทาง & แผนที่',
+      labelTh: 'แผนที่',
       shortTh: 'แผนที่',
-      icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>'
+      icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>'
     },
     {
       id: 'trains',
-      labelTh: 'เส้นทางรถไฟ',
+      labelTh: 'รถไฟ',
       shortTh: 'รถไฟ',
-      icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><path d="M8 18l-2 3M16 18l2 3"/></svg>'
+      icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><path d="M8 18l-2 3M16 18l2 3"/></svg>'
     },
     {
       id: 'expenses',
-      labelTh: 'บันทึกค่าใช้จ่าย',
+      labelTh: 'ค่าใช้จ่าย',
       shortTh: 'ค่าใช้จ่าย',
-      icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>'
+      icon: '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>'
     }
   ];
 
   const TORII_LOGO_SVG =
-    '<svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M3 6c4.5-1.5 13.5-1.5 18 0"/>' +
     '<path d="M4.5 9.5h15"/>' +
     '<path d="M7.5 6.5V20"/>' +
@@ -39,7 +39,7 @@
 
   const MENU_ICON_SVG =
     '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-    '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>' +
+    '<circle cx="5" cy="12" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="19" cy="12" r="1.25"/>' +
     '</svg>';
 
   function getModuleForTab(tabId) {
@@ -59,99 +59,85 @@
 
     const rootEl = document.getElementById('tabi-app-root') || document.body;
 
-    // Build shell structure once
+    // Build minimal shell structure once
     rootEl.innerHTML =
       '<div class="min-h-screen flex flex-col bg-[var(--background)] text-[var(--foreground)]">' +
-        // Sticky Top Header
-        '<header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)]">' +
-          '<div class="max-w-6xl mx-auto px-3 sm:px-6">' +
-            '<div class="flex items-center justify-between gap-2 py-2.5">' +
-              // Brand + Trip Title
-              '<div class="flex items-center gap-2.5 min-w-0">' +
-                '<div class="w-9 h-9 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm">' +
-                  TORII_LOGO_SVG +
-                '</div>' +
-                '<div class="min-w-0">' +
-                  '<div class="flex items-center gap-1.5">' +
-                    '<h1 class="text-sm sm:text-base font-bold tracking-tight text-[var(--foreground)] truncate">TabiNote Japan</h1>' +
-                    '<span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">เที่ยวญี่ปุ่น</span>' +
-                  '</div>' +
-                  '<p id="tabi-header-trip-title" class="text-xs text-[var(--muted-foreground)] truncate max-w-[180px] sm:max-w-xs md:max-w-md"></p>' +
-                '</div>' +
-              '</div>' +
+        // Single Clean Compact Header Row
+        '<header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--card-border)]">' +
+          '<div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-3">' +
+            // Left: Small Minimal Torii Mark + TabiNote + Subtle Trip Title
+            '<button type="button" id="tabi-brand-home" class="flex items-center gap-2 min-w-0 text-left cursor-pointer group">' +
+              '<span class="w-7 h-7 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">' +
+                TORII_LOGO_SVG +
+              '</span>' +
+              '<span class="text-sm font-semibold tracking-tight text-[var(--foreground)] shrink-0">TabiNote</span>' +
+              '<span class="inline sm:hidden md:inline text-[var(--border)] select-none shrink-0">/</span>' +
+              '<span id="tabi-header-trip-title" class="inline sm:hidden md:inline text-xs text-[var(--muted-foreground)] group-hover:text-[var(--foreground)] transition-colors truncate max-w-[130px] md:max-w-[150px] lg:max-w-[210px]"></span>' +
+            '</button>' +
 
-              // Right Badges + Utility Menu
-              '<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">' +
-                // Spent / Budget Pill (clickable -> expenses tab)
-                '<button type="button" id="tabi-budget-pill" title="ดูรายละเอียดค่าใช้จ่าย" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] transition-colors text-xs cursor-pointer">' +
-                  '<span id="tabi-budget-dot" class="w-2 h-2 rounded-full bg-[var(--success)] shrink-0"></span>' +
-                  '<span id="tabi-budget-spent" class="font-semibold tabular-nums text-[var(--foreground)]"></span>' +
-                  '<span id="tabi-budget-total" class="hidden sm:inline text-[var(--muted-foreground)] tabular-nums"></span>' +
-                '</button>' +
-
-                // Quick JPY <-> THB Badge
-                '<button type="button" id="tabi-rate-badge" title="คลิกเพื่อปรับอัตราแลกเปลี่ยน" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-medium tabular-nums cursor-pointer hover:opacity-90">' +
-                  '<span id="tabi-rate-text">¥100 ≈ ฿23</span>' +
-                '</button>' +
-
-                // Utility Menu Button
-                '<div class="relative">' +
-                  '<button type="button" id="tabi-menu-btn" aria-label="เมนูสำรองข้อมูลและตั้งค่า" class="p-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">' +
-                    MENU_ICON_SVG +
-                  '</button>' +
-                  '<div id="tabi-menu-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-xl p-1.5 z-50 text-xs">' +
-                    '<div class="px-2.5 py-1.5 text-[var(--muted-foreground)] font-medium border-b border-[var(--card-border)] mb-1">จัดการข้อมูลทริป</div>' +
-                    '<button type="button" data-menu-action="export" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center gap-2 cursor-pointer">' +
-                      '<span>สำรองข้อมูล (Export JSON)</span>' +
-                    '</button>' +
-                    '<button type="button" data-menu-action="import" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center gap-2 cursor-pointer">' +
-                      '<span>กู้คืนข้อมูล (Import JSON)</span>' +
-                    '</button>' +
-                    '<div class="my-1 border-t border-[var(--card-border)]"></div>' +
-                    '<button type="button" data-menu-action="reset-ask" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[var(--secondary)] text-[var(--error)] flex items-center gap-2 cursor-pointer">' +
-                      '<span>รีเซ็ตเป็นทริปตัวอย่าง</span>' +
-                    '</button>' +
-                    '<div id="tabi-reset-confirm" class="hidden mt-1 p-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">' +
-                      '<p class="text-xs text-[var(--foreground)]">ยืนยันรีเซ็ตข้อมูลทริปและค่าใช้จ่ายทั้งหมด?</p>' +
-                      '<div class="flex gap-1.5">' +
-                        '<button type="button" data-menu-action="reset-confirm" class="flex-1 py-1.5 px-2 rounded-lg bg-[var(--error)] text-white font-medium cursor-pointer">ยืนยัน</button>' +
-                        '<button type="button" data-menu-action="reset-cancel" class="flex-1 py-1.5 px-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">ยกเลิก</button>' +
-                      '</div>' +
-                    '</div>' +
-                  '</div>' +
-                '</div>' +
-                '<input type="file" id="tabi-import-file" accept=".json,application/json" class="hidden" />' +
-              '</div>' +
-            '</div>' +
-
-            // Desktop Top Tab Navigation
-            '<nav id="tabi-desktop-nav" aria-label="เมนูหลัก" class="hidden sm:flex items-center gap-1.5 pb-2.5 overflow-x-auto tabi-scroll-x">' +
+            // Center: Inline Desktop 4-Tab Minimal Pill Navigation
+            '<nav id="tabi-desktop-nav" aria-label="เมนูหลัก" class="hidden sm:flex items-center gap-0.5 p-1 rounded-xl bg-[var(--content)] border border-[var(--card-border)] shrink-0">' +
               TABS.map(function (t) {
                 return (
-                  '<button type="button" data-tab-nav="' + t.id + '" data-active="false" class="tabi-nav-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-transparent text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer">' +
-                    t.icon +
-                    '<span>' + t.labelTh + '</span>' +
+                  '<button type="button" data-tab-nav="' + t.id + '" data-active="false" class="tabi-nav-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium whitespace-nowrap cursor-pointer">' +
+                    '<span class="hidden md:inline-flex">' + t.icon + '</span>' +
+                    '<span>' + t.shortTh + '</span>' +
                   '</button>'
                 );
               }).join('') +
             '</nav>' +
+
+            // Right: Compact Total Spent Pill + Clean ⋯ Menu
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              '<button type="button" id="tabi-budget-pill" title="ดูรายละเอียดค่าใช้จ่าย" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--border)] transition-colors text-xs cursor-pointer">' +
+                '<span id="tabi-budget-dot" class="hidden w-1.5 h-1.5 rounded-full bg-[var(--success)] shrink-0"></span>' +
+                '<span id="tabi-budget-spent" class="font-medium tabular-nums text-[var(--foreground)]"></span>' +
+                '<span id="tabi-budget-total" class="hidden lg:inline text-[var(--muted-foreground)] tabular-nums"></span>' +
+              '</button>' +
+
+              '<div class="relative">' +
+                '<button type="button" id="tabi-menu-btn" aria-label="เมนูจัดการข้อมูลทริป" class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">' +
+                  MENU_ICON_SVG +
+                '</button>' +
+                '<div id="tabi-menu-dropdown" class="hidden absolute right-0 mt-1.5 w-56 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg p-1.5 z-50 text-xs">' +
+                  '<button type="button" data-menu-action="export" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">' +
+                    '<span>สำรองข้อมูล (JSON)</span>' +
+                  '</button>' +
+                  '<button type="button" data-menu-action="import" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between cursor-pointer">' +
+                    '<span>นำเข้าข้อมูล (JSON)</span>' +
+                  '</button>' +
+                  '<div class="my-1 border-t border-[var(--card-border)]"></div>' +
+                  '<button type="button" data-menu-action="reset-ask" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-[var(--secondary)] text-[var(--error)] flex items-center justify-between cursor-pointer">' +
+                    '<span>ล้างข้อมูลเริ่มทริปใหม่</span>' +
+                  '</button>' +
+                  '<div id="tabi-reset-confirm" class="hidden mt-1 p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-2">' +
+                    '<p class="text-xs text-[var(--foreground)] leading-relaxed">ล้างแผนทริปและค่าใช้จ่ายทั้งหมดเพื่อเริ่มทริปใหม่?</p>' +
+                    '<div class="flex gap-1.5">' +
+                      '<button type="button" data-menu-action="reset-confirm" class="flex-1 py-1.5 px-2 rounded-lg bg-[var(--error)] text-white font-medium cursor-pointer">ล้างข้อมูล</button>' +
+                      '<button type="button" data-menu-action="reset-cancel" class="flex-1 py-1.5 px-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">ยกเลิก</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<input type="file" id="tabi-import-file" accept=".json,application/json" class="hidden" />' +
+            '</div>' +
           '</div>' +
         '</header>' +
 
-        // Main Workspace Panels (one dedicated stable panel per module!)
-        '<main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 pt-4 pb-24 sm:pb-10 min-w-0">' +
+        // Focused Minimal Main Container (max-w-4xl with generous whitespace)
+        '<main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6 pb-24 sm:pb-12 min-w-0">' +
           '<section id="tabi-panel-itinerary" data-tab-panel="itinerary" class="min-w-0"></section>' +
           '<section id="tabi-panel-navigation" data-tab-panel="navigation" class="hidden min-w-0"></section>' +
           '<section id="tabi-panel-trains" data-tab-panel="trains" class="hidden min-w-0"></section>' +
           '<section id="tabi-panel-expenses" data-tab-panel="expenses" class="hidden min-w-0"></section>' +
         '</main>' +
 
-        // Mobile Sticky Bottom Navigation
-        '<nav id="tabi-mobile-nav" aria-label="เมนูหลักมือถือ" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--card)] border-t border-[var(--border)] tabi-safe-bottom">' +
-          '<div class="grid grid-cols-4 gap-1 px-1.5 pt-1.5">' +
+        // Clean Minimal Mobile Bottom Tab Bar
+        '<nav id="tabi-mobile-nav" aria-label="เมนูหลักมือถือ" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--card)] border-t border-[var(--card-border)] tabi-safe-bottom">' +
+          '<div class="grid grid-cols-4 gap-1 px-2 pt-1.5">' +
             TABS.map(function (t) {
               return (
-                '<button type="button" data-tab-nav="' + t.id + '" data-active="false" class="tabi-mobile-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-xs cursor-pointer">' +
+                '<button type="button" data-tab-nav="' + t.id + '" data-active="false" class="tabi-mobile-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-lg text-xs cursor-pointer">' +
                   t.icon +
                   '<span class="leading-none">' + t.shortTh + '</span>' +
                 '</button>'
@@ -217,7 +203,11 @@
         } else if (action === 'reset-cancel') {
           if (resetConfirmBox) resetConfirmBox.classList.add('hidden');
         } else if (action === 'reset-confirm') {
-          store.resetDemoData();
+          if (typeof store.resetTrip === 'function') {
+            store.resetTrip();
+          } else {
+            store.resetDemoData();
+          }
           closeMenu();
         }
       });
@@ -239,7 +229,7 @@
       });
     }
 
-    // Tab clicks (desktop + mobile)
+    // Tab & header clicks (desktop + mobile)
     rootEl.addEventListener('click', function (e) {
       const navBtn = e.target.closest('[data-tab-nav]');
       if (navBtn) {
@@ -247,8 +237,12 @@
         if (tabId) store.navigateTo(tabId);
         return;
       }
-      if (e.target.closest('#tabi-budget-pill') || e.target.closest('#tabi-rate-badge')) {
+      if (e.target.closest('#tabi-budget-pill')) {
         store.navigateTo('expenses');
+        return;
+      }
+      if (e.target.closest('#tabi-brand-home')) {
+        store.navigateTo('itinerary');
       }
     });
 
@@ -271,16 +265,13 @@
       if (spentEl) spentEl.textContent = store.formatYen(totalSpentYen);
       if (totalEl) totalEl.textContent = budgetYen > 0 ? ('/ ' + store.formatYen(budgetYen)) : '';
       if (dotEl) {
-        dotEl.className = 'w-2 h-2 rounded-full shrink-0 ' + (
-          pct > 100 ? 'bg-[var(--error)]' : pct > 80 ? 'bg-[var(--warning)]' : 'bg-[var(--success)]'
-        );
-      }
-
-      const rateTextEl = document.getElementById('tabi-rate-text');
-      if (rateTextEl) {
-        const rate = Number(state.trip && state.trip.exchangeRate) || data.DEFAULT_EXCHANGE_RATE || 0.23;
-        const per100 = (rate * 100).toFixed(1).replace(/\.0$/, '');
-        rateTextEl.textContent = '¥100 ≈ ฿' + per100;
+        if (budgetYen > 0) {
+          dotEl.className = 'w-1.5 h-1.5 rounded-full shrink-0 ' + (
+            pct > 100 ? 'bg-[var(--error)]' : pct > 80 ? 'bg-[var(--warning)]' : 'bg-[var(--success)]'
+          );
+        } else {
+          dotEl.className = 'hidden';
+        }
       }
 
       // Update active state on nav buttons

@@ -177,11 +177,21 @@
     { id: 'tokyo', nameTh: 'โตเกียว', nameEn: 'Tokyo', nameJp: '東京', bounds: { minLat: 35.52, maxLat: 35.80, minLng: 139.63, maxLng: 140.42 } },
     { id: 'kyoto', nameTh: 'เกียวโต', nameEn: 'Kyoto', nameJp: '京都', bounds: { minLat: 34.95, maxLat: 35.06, minLng: 135.65, maxLng: 135.82 } },
     { id: 'osaka', nameTh: 'โอซาก้า', nameEn: 'Osaka', nameJp: '大阪', bounds: { minLat: 34.40, maxLat: 34.76, minLng: 135.20, maxLng: 135.57 } },
-    { id: 'fuji', nameTh: 'ฟูจิ/คาวากุจิโกะ', nameEn: 'Fuji / Kawaguchiko', nameJp: '富士・河口湖', bounds: { minLat: 35.34, maxLat: 35.56, minLng: 138.68, maxLng: 138.92 } },
+    { id: 'fuji', nameTh: 'ฟูจิ', nameEn: 'Fuji / Kawaguchiko', nameJp: '富士・河口湖', bounds: { minLat: 35.34, maxLat: 35.56, minLng: 138.68, maxLng: 138.92 } },
     { id: 'kamakura', nameTh: 'คามาคุระ', nameEn: 'Kamakura', nameJp: '鎌倉', bounds: { minLat: 35.29, maxLat: 35.34, minLng: 139.47, maxLng: 139.58 } },
     { id: 'nara', nameTh: 'นารา', nameEn: 'Nara', nameJp: '奈良', bounds: { minLat: 34.67, maxLat: 34.70, minLng: 135.81, maxLng: 135.86 } },
-    { id: 'all', nameTh: 'ภาพรวมญี่ปุ่น', nameEn: 'All Japan', nameJp: '日本全体', bounds: { minLat: 34.30, maxLat: 35.95, minLng: 135.10, maxLng: 140.50 } },
+    { id: 'all', nameTh: 'ทั้งหมด', nameEn: 'All Japan', nameJp: '日本全体', bounds: { minLat: 34.30, maxLat: 35.95, minLng: 135.10, maxLng: 140.50 } },
   ];
+
+  const CITY_SHORT_LABELS = {
+    tokyo: 'โตเกียว',
+    kyoto: 'เกียวโต',
+    osaka: 'โอซาก้า',
+    fuji: 'ฟูจิ',
+    kamakura: 'คามาคุระ',
+    nara: 'นารา',
+    all: 'ทั้งหมด',
+  };
 
   const CITY_HUB_STATION_CANDIDATES = {
     tokyo: ['tokyo', 'shinjuku', 'shibuya', 'ueno'],
@@ -197,6 +207,11 @@
     return (data && Array.isArray(data.CITIES) && data.CITIES.length > 0)
       ? data.CITIES
       : DEFAULT_CITIES;
+  }
+
+  function getCityPillLabel(cityObj) {
+    if (!cityObj) return 'ญี่ปุ่น';
+    return CITY_SHORT_LABELS[cityObj.id] || cityObj.nameTh || cityObj.id;
   }
 
   function getPlaces(data) {
@@ -231,6 +246,7 @@
   }
 
   function getCityNameTh(data, cityId) {
+    if (CITY_SHORT_LABELS[cityId] && cityId !== 'all') return CITY_SHORT_LABELS[cityId];
     const city = getCities(data).find(function (c) { return c.id === cityId; });
     return city ? city.nameTh : (cityId || 'ญี่ปุ่น');
   }
@@ -301,7 +317,7 @@
       lng: lng,
       addressJp: stop.addressJp || (curated && curated.addressJp) || (st ? st.nameJp + '周辺' : ''),
       nearestStationId: stId,
-      stationExitTh: stop.stationExitTh || (curated && curated.stationExitTh) || 'ทางออกหลักของสถานี',
+      stationExitTh: stop.stationExitTh || (curated && curated.stationExitTh) || 'ทางออกหลัก',
       walkMinutes: Number.isFinite(Number(stop.walkMinutes))
         ? Number(stop.walkMinutes)
         : (curated && Number.isFinite(Number(curated.walkMinutes)) ? Number(curated.walkMinutes) : 8),
@@ -331,15 +347,15 @@
       nearestStationId: station.id,
       stationExitTh: 'ภายในสถานีรถไฟ',
       walkMinutes: 1,
-      hours: 'เปิดบริการตามตารางรถไฟ (ประมาณ 05:00 - 24:00)',
+      hours: 'เปิดตามตารางรถไฟ (~05:00 - 24:00)',
       defaultCostYen: 0,
       descriptionTh: 'สถานีรถไฟหลักในพื้นที่ ' + (station.nameEn || ''),
-      tipsTh: 'เผื่อเวลา 5-10 นาทีสำหรับการเปลี่ยนชานชาลาและซื้อตั๋ว / แตะบัตร IC Card',
+      tipsTh: 'เผื่อเวลา 5-10 นาทีสำหรับการเปลี่ยนชานชาลาและแตะบัตร IC Card',
     };
   }
 
   /**
-   * Resolve any target ID (placeId, stopId, or 'station:<id>') into a normalized place object.
+   * Resolve any target ID (placeId, stopId, 'stop:<dayId>:<stopId>', or 'station:<id>') into a normalized place object.
    */
   function resolveTargetPlace(targetId, state, data, placeMap, stationMap) {
     if (targetId) {
@@ -369,7 +385,6 @@
           if (matchedStop) return normalizeStopAsPlace(matchedStop, day, placeMap, stationMap);
         }
       }
-      // Search trip stops by raw stopId or placeId
       for (let i = 0; i < days.length; i++) {
         const stops = Array.isArray(days[i].stops) ? days[i].stops : [];
         for (let j = 0; j < stops.length; j++) {
@@ -380,9 +395,9 @@
       }
     }
 
-    // Fallback: first stop on selected day
+    // Fallback: first stop on selected day (if trip has stops)
     const days = (state && state.trip && Array.isArray(state.trip.days)) ? state.trip.days : [];
-    const selectedDay = days.find(function (d) { return d.id === state.selectedDayId; }) || days[0];
+    const selectedDay = days.find(function (d) { return d.id === (state && state.selectedDayId); }) || days[0];
     if (selectedDay && Array.isArray(selectedDay.stops) && selectedDay.stops.length > 0) {
       const normalized = normalizeStopAsPlace(selectedDay.stops[0], selectedDay, placeMap, stationMap);
       if (normalized) return normalized;
@@ -457,7 +472,6 @@
           }
         }
       }
-      // Raw place or station id fallback (e.g. set via state.navOriginPlaceId)
       if (placeMap[k]) return fromPlace(placeMap[k]);
       if (stationMap[k]) return fromStation(stationMap[k]);
     }
@@ -496,30 +510,24 @@
               stationId: prevNorm.nearestStationId || (findNearestStation(data, prevNorm.lat, prevNorm.lng) || {}).id || null,
               city: prevNorm.city,
               type: 'prev-stop',
-              autoReasonTh: 'จุดก่อนหน้าในทริป (' + (day.title || ('วันที่ ' + (days.indexOf(day) + 1))) + ')',
             };
           }
         }
       }
 
-      // Smart default #2: Major hub station in the target's city (different from target's nearest station if possible)
+      // Smart default #2: Major hub station in the target's city
       const candidates = CITY_HUB_STATION_CANDIDATES[target.city] || CITY_HUB_STATION_CANDIDATES.tokyo;
       for (let c = 0; c < candidates.length; c++) {
         const st = stationMap[candidates[c]];
         if (st && st.id !== target.nearestStationId) {
-          const res = fromStation(st);
-          res.autoReasonTh = 'สถานีศูนย์กลางในเมือง' + getCityNameTh(data, target.city);
-          return res;
+          return fromStation(st);
         }
       }
-      // Fallback: any station in same city
       const sameCitySt = getStations(data).find(function (s) {
         return s.city === target.city && s.id !== target.nearestStationId;
       }) || stationMap[target.nearestStationId] || getStations(data)[0];
       if (sameCitySt) {
-        const res = fromStation(sameCitySt);
-        res.autoReasonTh = 'สถานีหลักใกล้พื้นที่';
-        return res;
+        return fromStation(sameCitySt);
       }
     }
 
@@ -527,21 +535,19 @@
   }
 
   // ============================================================================
-  // 4. SVG MAP PROJECTION, VECTOR GEOGRAPHY & SMART LABELING
+  // 4. SVG MAP PROJECTION, VECTOR GEOGRAPHY & MINIMAL LABELING
   // ============================================================================
 
   const VIEW_W = 800;
-  const VIEW_H = 540;
-  const MAP_PAD_X = 68;
-  const MAP_PAD_Y = 58;
+  const VIEW_H = 520;
+  const MAP_PAD_X = 64;
+  const MAP_PAD_Y = 54;
 
-  // Authentic simplified geographic silhouettes in [lat, lng] coordinates
-  // so every region looks grounded and recognizable completely offline.
   const GEO_FEATURES = {
     tokyo: [
       {
         type: 'water',
-        label: 'อ่าวโตเกียว (Tokyo Bay)',
+        label: 'อ่าวโตเกียว',
         labelPos: [35.575, 139.88],
         coords: [
           [35.48, 139.73], [35.56, 139.76], [35.61, 139.75], [35.64, 139.77],
@@ -560,7 +566,7 @@
     kyoto: [
       {
         type: 'river',
-        label: 'แม่น้ำคาโมะ (Kamo River)',
+        label: 'แม่น้ำคาโมะ',
         labelPos: [35.02, 135.775],
         coords: [
           [35.07, 135.76], [35.035, 135.77], [35.01, 135.771],
@@ -577,7 +583,7 @@
     osaka: [
       {
         type: 'water',
-        label: 'อ่าวโอซาก้า (Osaka Bay)',
+        label: 'อ่าวโอซาก้า',
         labelPos: [34.56, 135.33],
         coords: [
           [34.36, 135.16], [34.72, 135.16], [34.71, 135.40], [34.67, 135.43],
@@ -605,14 +611,14 @@
       },
       {
         type: 'peak',
-        label: 'ทิศภูเขาไฟฟูจิ (3,776 ม.)',
+        label: 'ภูเขาไฟฟูจิ',
         coords: [[35.476, 138.742]],
       },
     ],
     kamakura: [
       {
         type: 'water',
-        label: 'อ่าวซากามิ (Sagami Bay)',
+        label: 'อ่าวซากามิ',
         labelPos: [35.294, 139.515],
         coords: [
           [35.27, 139.45], [35.31, 139.45], [35.308, 139.485],
@@ -624,7 +630,7 @@
     nara: [
       {
         type: 'park',
-        label: 'สวนนารา (Nara Park)',
+        label: 'สวนนารา',
         labelPos: [34.686, 135.844],
         coords: [
           [34.692, 135.834], [34.693, 135.853], [34.680, 135.854],
@@ -670,9 +676,6 @@
       if (o > maxLng) maxLng = o;
     }
 
-    // Prefer curated city.bounds so distant outlier airports (like Narita in Tokyo)
-    // don't compress central city pins into a tiny corner, while expanding cleanly
-    // when the selected target or active day route includes an outlier!
     if (cityObj && cityObj.bounds) {
       minLat = Number(cityObj.bounds.minLat);
       maxLat = Number(cityObj.bounds.maxLat);
@@ -689,7 +692,6 @@
       visibleStations.forEach(function (st) { includePoint(st.lat, st.lng); });
     }
 
-    // Final safety fallback (central Tokyo)
     if (!Number.isFinite(minLat)) {
       minLat = 35.62;
       maxLat = 35.74;
@@ -697,7 +699,6 @@
       maxLng = 139.83;
     }
 
-    // Ensure non-zero span
     const minSpan = 0.015;
     if (maxLat - minLat < minSpan) {
       const mid = (minLat + maxLat) / 2;
@@ -710,7 +711,6 @@
       maxLng = mid + minSpan / 2;
     }
 
-    // Add gentle breathing padding (8%)
     const padLat = (maxLat - minLat) * 0.08;
     const padLng = (maxLng - minLng) * 0.08;
     return {
@@ -742,7 +742,6 @@
       return { x: x, y: y };
     }
 
-    // km per SVG unit along horizontal axis at midLat
     const degLngPerUnit = 1 / (cosLat * scale);
     const kmPerSvgUnit = haversineKm(midLat, bounds.minLng, midLat, bounds.minLng + degLngPerUnit);
 
@@ -750,8 +749,7 @@
   }
 
   function computeScaleBar(kmPerSvgUnit, zoom) {
-    // 100 CSS px on ~700px wide map corresponds to roughly (100 / 700) * (VIEW_W / zoom) SVG units
-    const targetSvgUnits = (110 / zoom);
+    const targetSvgUnits = 110 / zoom;
     const rawKm = targetSvgUnits * kmPerSvgUnit;
     const steps = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
     let chosen = steps[steps.length - 1];
@@ -762,7 +760,7 @@
       }
     }
     const label = chosen < 1 ? (Math.round(chosen * 1000) + ' ม.') : (chosen + ' กม.');
-    const widthPx = Math.max(36, Math.min(115, Math.round((chosen / (kmPerSvgUnit || 0.01)) * zoom * 0.72)));
+    const widthPx = Math.max(32, Math.min(96, Math.round((chosen / (kmPerSvgUnit || 0.01)) * zoom * 0.68)));
     return { label: label, widthPx: widthPx };
   }
 
@@ -770,25 +768,22 @@
     return !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y);
   }
 
-  /**
-   * Place an SVG label with simple collision avoidance (returns { x, y, anchor } or null if crowded and optional).
-   */
   function placeLabel(placedBoxes, cx, cy, text, forceShow, radiusOffset) {
     const str = String(text || '');
-    const estW = Math.min(160, Math.max(44, str.length * 7.6 + 10));
-    const estH = 17;
+    const estW = Math.min(165, Math.max(44, str.length * 7.5 + 10));
+    const estH = 18;
     const off = radiusOffset || 14;
 
     const candidates = [
       { x: cx, y: cy - off, anchor: 'middle', bx: cx - estW / 2, by: cy - off - estH + 3 },
       { x: cx + off, y: cy + 4, anchor: 'start', bx: cx + off, by: cy - estH / 2 },
-      { x: cx, y: cy + off + 10, anchor: 'middle', bx: cx - estW / 2, by: cy + off - 2 },
+      { x: cx, y: cy + off + 11, anchor: 'middle', bx: cx - estW / 2, by: cy + off - 2 },
       { x: cx - off, y: cy + 4, anchor: 'end', bx: cx - off - estW, by: cy - estH / 2 },
     ];
 
     for (let i = 0; i < candidates.length; i++) {
       const c = candidates[i];
-      const box = { x: c.bx - 2, y: c.by - 2, w: estW + 4, h: estH + 4 };
+      const box = { x: c.bx - 3, y: c.by - 3, w: estW + 6, h: estH + 6 };
       let hit = false;
       for (let j = 0; j < placedBoxes.length; j++) {
         if (rectsOverlap(box, placedBoxes[j])) {
@@ -845,19 +840,17 @@
         return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
       case 'clock':
         return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>';
-      case 'card':
-        return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M6 10h12"/><path d="M6 14h8"/></svg>';
+      case 'chevron-down':
+        return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
       case 'close':
         return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
-      case 'route':
-        return '<svg class="' + c + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>';
       default:
         return '';
     }
   }
 
   // ============================================================================
-  // 6. PER-CONTAINER UI STATE & EVENT DELEGATION
+  // 6. PER-CONTAINER UI STATE
   // ============================================================================
 
   const containerCtxMap = new WeakMap();
@@ -873,6 +866,7 @@
       categoryFilter: 'all',
       directoryOnlyActiveCity: false,
       showTaxiModal: false,
+      showPlaceInfo: false,
       lastSyncedTargetId: null,
       lastSyncedOriginId: null,
       preferSmartOrigin: false,
@@ -917,10 +911,10 @@
   }
 
   // ============================================================================
-  // 7. SVG MAP RENDERER
+  // 7. MINIMAL SVG MAP RENDERER
   // ============================================================================
 
-  function renderSvgMap(ctx, target, origin, dayRouteStops, placeMap, stationMap) {
+  function renderSvgMap(ctx, target, origin, dayRouteStops) {
     const data = ctx.data;
     const store = ctx.store;
     const ui = ctx.ui;
@@ -928,12 +922,12 @@
     const stations = getStations(data);
     const railLines = getRailLines(data);
     const railEdges = getRailEdges(data);
+    const isZoomedIn = (ui.zoom || 1) >= 1.8;
 
     const visiblePlaces = ui.activeCity === 'all'
       ? places
       : places.filter(function (p) { return p.city === ui.activeCity; });
 
-    // Ensure selected target is plotted if it belongs to current city or all
     const visiblePlaceIds = Object.create(null);
     const plotPlaces = visiblePlaces.slice();
     plotPlaces.forEach(function (p) { visiblePlaceIds[p.id] = true; });
@@ -954,7 +948,6 @@
     const visibleStationMap = Object.create(null);
     visibleStations.forEach(function (st) { visibleStationMap[st.id] = st; });
 
-    // Filter day route stops that have valid coordinates and belong to current city (or all)
     const plottedDayStops = dayRouteStops.filter(function (s) {
       return Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng)) &&
         (ui.activeCity === 'all' || s.city === ui.activeCity);
@@ -963,37 +956,35 @@
     const bounds = computeMapBounds(ui.activeCity, data, plotPlaces, visibleStations, plottedDayStops, target);
     const projector = createProjector(bounds);
     const project = projector.project;
-
-    // Store projector on ctx so "Focus Selected Pin" can center cleanly on target
     ctx.lastProjector = projector;
 
     const placedBoxes = [];
     const svgParts = [];
 
-    // Defs: arrow marker for day route & origin->dest route, soft drop filter
+    // Arrowhead markers
     svgParts.push(
       '<defs>' +
-        '<marker id="tabi-arrow-day" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+        '<marker id="tabi-arrow-day" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">' +
           '<path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--primary)" />' +
         '</marker>' +
-        '<marker id="tabi-arrow-nav" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+        '<marker id="tabi-arrow-nav" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">' +
           '<path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488" />' +
         '</marker>' +
       '</defs>'
     );
 
-    // Subtle map grid lines
-    let gridSvg = '<g opacity="0.22" stroke="var(--border)" stroke-width="1">';
-    for (let gx = 80; gx < VIEW_W; gx += 80) {
+    // Whisper-subtle grid
+    let gridSvg = '<g opacity="0.14" stroke="var(--border)" stroke-width="1">';
+    for (let gx = 100; gx < VIEW_W; gx += 100) {
       gridSvg += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + VIEW_H + '" />';
     }
-    for (let gy = 60; gy < VIEW_H; gy += 60) {
+    for (let gy = 80; gy < VIEW_H; gy += 80) {
       gridSvg += '<line x1="0" y1="' + gy + '" x2="' + VIEW_W + '" y2="' + gy + '" />';
     }
     gridSvg += '</g>';
     svgParts.push(gridSvg);
 
-    // Vector geographic backdrop features (bays, rivers, parks, Fuji peak)
+    // Soft geographic backdrop silhouettes
     const geoList = GEO_FEATURES[ui.activeCity] || [];
     let geoSvg = '<g class="pointer-events-none">';
     geoList.forEach(function (feat) {
@@ -1001,11 +992,13 @@
         const pt = project(feat.coords[0][0], feat.coords[0][1]);
         geoSvg +=
           '<g transform="translate(' + pt.x.toFixed(1) + ',' + pt.y.toFixed(1) + ')">' +
-            '<polygon points="0,-16 18,12 -18,12" fill="#64748b" fill-opacity="0.28" stroke="#64748b" stroke-width="1.5" />' +
-            '<polygon points="0,-16 6,-6 2,-8 0,-5 -3,-8 -6,-6" fill="#ffffff" fill-opacity="0.85" />' +
-            '<text x="0" y="26" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)">' +
-              esc(store, feat.label || 'Mt. Fuji') +
-            '</text>' +
+            '<polygon points="0,-14 16,10 -16,10" fill="#64748b" fill-opacity="0.22" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.2" />' +
+            '<polygon points="0,-14 5,-5 2,-7 0,-4 -2,-7 -5,-5" fill="#ffffff" fill-opacity="0.8" />' +
+            (isZoomedIn
+              ? '<text x="0" y="24" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" opacity="0.75">' +
+                  esc(store, feat.label || 'ฟูจิ') +
+                '</text>'
+              : '') +
           '</g>';
         return;
       }
@@ -1016,19 +1009,19 @@
       if (pts.length < 2) return;
 
       if (feat.type === 'water') {
-        geoSvg += '<polygon points="' + pts.join(' ') + '" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" />';
+        geoSvg += '<polygon points="' + pts.join(' ') + '" fill="#38bdf8" fill-opacity="0.11" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.2" />';
       } else if (feat.type === 'land') {
-        geoSvg += '<polygon points="' + pts.join(' ') + '" fill="var(--secondary)" fill-opacity="0.45" stroke="var(--border)" stroke-width="1.5" />';
+        geoSvg += '<polygon points="' + pts.join(' ') + '" fill="var(--secondary)" fill-opacity="0.4" stroke="var(--border)" stroke-width="1.2" />';
       } else if (feat.type === 'park') {
-        geoSvg += '<polygon points="' + pts.join(' ') + '" fill="#22c55e" fill-opacity="0.14" stroke="#22c55e" stroke-opacity="0.35" stroke-width="1.5" />';
+        geoSvg += '<polygon points="' + pts.join(' ') + '" fill="#22c55e" fill-opacity="0.11" stroke="#22c55e" stroke-opacity="0.25" stroke-width="1.2" />';
       } else if (feat.type === 'river') {
-        geoSvg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />';
+        geoSvg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#38bdf8" stroke-opacity="0.26" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />';
       }
 
-      if (feat.label && feat.labelPos) {
+      if (isZoomedIn && feat.label && feat.labelPos) {
         const lp = project(feat.labelPos[0], feat.labelPos[1]);
         geoSvg +=
-          '<text x="' + lp.x.toFixed(1) + '" y="' + lp.y.toFixed(1) + '" text-anchor="middle" font-size="12" font-style="italic" fill="var(--muted-foreground)" opacity="0.72">' +
+          '<text x="' + lp.x.toFixed(1) + '" y="' + lp.y.toFixed(1) + '" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" opacity="0.6">' +
             esc(store, feat.label) +
           '</text>';
       }
@@ -1036,8 +1029,8 @@
     geoSvg += '</g>';
     svgParts.push(geoSvg);
 
-    // Subtle rail corridor lines between visible stations
-    let railSvg = '<g class="pointer-events-none" opacity="0.32">';
+    // Subtle rail network lines
+    let railSvg = '<g class="pointer-events-none" opacity="0.22">';
     const drawnEdgeKey = Object.create(null);
     railEdges.forEach(function (edge) {
       const sA = visibleStationMap[edge.from];
@@ -1050,12 +1043,12 @@
       const pB = project(sB.lat, sB.lng);
       const lineObj = railLines[edge.lineId];
       const color = (lineObj && lineObj.color) ? lineObj.color : 'var(--muted-foreground)';
-      railSvg += '<line x1="' + pA.x.toFixed(1) + '" y1="' + pA.y.toFixed(1) + '" x2="' + pB.x.toFixed(1) + '" y2="' + pB.y.toFixed(1) + '" stroke="' + esc(store, color) + '" stroke-width="2" stroke-linecap="round" />';
+      railSvg += '<line x1="' + pA.x.toFixed(1) + '" y1="' + pA.y.toFixed(1) + '" x2="' + pB.x.toFixed(1) + '" y2="' + pB.y.toFixed(1) + '" stroke="' + esc(store, color) + '" stroke-width="1.6" stroke-linecap="round" />';
     });
     railSvg += '</g>';
     svgParts.push(railSvg);
 
-    // Direct navigation route line (Origin -> Selected Destination)
+    // Direct navigation route line (Origin -> Destination)
     if (origin && target && Number.isFinite(Number(origin.lat)) && Number.isFinite(Number(target.lat))) {
       const samePoint = Math.abs(origin.lat - target.lat) < 0.0001 && Math.abs(origin.lng - target.lng) < 0.0001;
       const originInCity = ui.activeCity === 'all' || origin.city === ui.activeCity;
@@ -1063,54 +1056,54 @@
       if (!samePoint && originInCity && targetInCity) {
         const pO = project(origin.lat, origin.lng);
         const pD = project(target.lat, target.lng);
+        const svgSpan = Math.hypot(pD.x - pO.x, pD.y - pO.y);
         const mx = (pO.x + pD.x) / 2;
         const my = (pO.y + pD.y) / 2;
         const distKm = haversineKm(origin.lat, origin.lng, target.lat, target.lng);
         svgParts.push(
           '<g class="pointer-events-none">' +
             '<line x1="' + pO.x.toFixed(1) + '" y1="' + pO.y.toFixed(1) + '" x2="' + pD.x.toFixed(1) + '" y2="' + pD.y.toFixed(1) + '" ' +
-              'stroke="#0d9488" stroke-width="3" stroke-dasharray="7 5" opacity="0.88" marker-end="url(#tabi-arrow-nav)" />' +
-            '<g transform="translate(' + mx.toFixed(1) + ',' + my.toFixed(1) + ')">' +
-              '<rect x="-32" y="-11" width="64" height="22" rx="11" fill="var(--card)" stroke="#0d9488" stroke-width="1.5" />' +
-              '<text x="0" y="4" text-anchor="middle" font-size="12" font-weight="700" fill="#0d9488">' +
-                esc(store, formatDistanceKm(distKm)) +
-              '</text>' +
-            '</g>' +
+              'stroke="#0d9488" stroke-width="2.2" stroke-dasharray="6 4" opacity="0.82" marker-end="url(#tabi-arrow-nav)" />' +
+            (svgSpan >= 115
+              ? '<g transform="translate(' + mx.toFixed(1) + ',' + my.toFixed(1) + ')">' +
+                  '<rect x="-28" y="-10" width="56" height="20" rx="10" fill="var(--card)" stroke="#0d9488" stroke-width="1.2" />' +
+                  '<text x="0" y="4" text-anchor="middle" font-size="12" font-weight="600" fill="#0d9488">' +
+                    esc(store, formatDistanceKm(distKm)) +
+                  '</text>' +
+                '</g>'
+              : '') +
           '</g>'
         );
       }
     }
 
-    // Day-filtered directional dashed polyline (1 -> 2 -> 3...)
+    // Day-filtered directional route polyline (1 -> 2 -> 3...)
     if (ui.dayFilter !== 'all' && plottedDayStops.length >= 2) {
       const segParts = [];
       for (let i = 0; i < plottedDayStops.length - 1; i++) {
         const a = project(plottedDayStops[i].lat, plottedDayStops[i].lng);
         const b = project(plottedDayStops[i + 1].lat, plottedDayStops[i + 1].lng);
-        // Shorten end slightly so arrowhead sits cleanly before the numbered circle
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const len = Math.hypot(dx, dy);
         if (len < 2) continue;
-        const trim = Math.min(16, len * 0.25);
+        const trim = Math.min(15, len * 0.25);
         const ex = b.x - (dx / len) * trim;
         const ey = b.y - (dy / len) * trim;
         segParts.push(
           '<line x1="' + a.x.toFixed(1) + '" y1="' + a.y.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" ' +
-            'stroke="var(--primary)" stroke-width="3.2" stroke-dasharray="8 5" stroke-linecap="round" marker-end="url(#tabi-arrow-day)" />'
+            'stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="7 4" stroke-linecap="round" marker-end="url(#tabi-arrow-day)" />'
         );
       }
       svgParts.push('<g class="pointer-events-none">' + segParts.join('') + '</g>');
     }
 
-    // Build day-stop index map so we know which places are on the filtered day route
     const dayStopOrderById = Object.create(null);
     plottedDayStops.forEach(function (stp, idx) {
       if (!dayStopOrderById[stp.id]) dayStopOrderById[stp.id] = [];
       dayStopOrderById[stp.id].push(idx + 1);
     });
 
-    // Reserve label boxes for highest-priority items first (target & origin)
     const labelDrawQueue = [];
 
     function queueLabel(cx, cy, text, forceShow, opts) {
@@ -1126,104 +1119,33 @@
       );
     }
 
-    // Priority 1: Target place label
+    // (a) Priority 1: Selected target place label
     if (target && Number.isFinite(Number(target.lat)) && (ui.activeCity === 'all' || target.city === ui.activeCity)) {
       const tp = project(target.lat, target.lng);
-      queueLabel(tp.x, tp.y, target.nameTh, true, { fontSize: 13, fontWeight: 700, fill: 'var(--primary)', offset: 18 });
+      placedBoxes.push({ x: tp.x - 12, y: tp.y - 12, w: 24, h: 24 });
+      queueLabel(tp.x, tp.y, target.nameTh, true, { fontSize: 13, fontWeight: 700, fill: 'var(--primary)', offset: 17 });
     }
 
-    // Priority 2: Origin marker & label
+    // (b) Priority 2: Selected origin marker & label
     let originPinSvg = '';
     if (origin && Number.isFinite(Number(origin.lat)) && (ui.activeCity === 'all' || origin.city === ui.activeCity)) {
       const op = project(origin.lat, origin.lng);
       const isSameAsTarget = target && Math.abs(origin.lat - target.lat) < 0.0001 && Math.abs(origin.lng - target.lng) < 0.0001;
       if (!isSameAsTarget) {
-        queueLabel(op.x, op.y, 'เริ่มต้น: ' + origin.labelTh, true, { fontSize: 12, fontWeight: 700, fill: '#0d9488', offset: 16 });
+        placedBoxes.push({ x: op.x - 9, y: op.y - 9, w: 18, h: 18 });
+        queueLabel(op.x, op.y, 'จาก: ' + origin.labelTh, true, { fontSize: 12, fontWeight: 600, fill: '#0d9488', offset: 15 });
         originPinSvg =
           '<g class="pointer-events-none" transform="translate(' + op.x.toFixed(1) + ',' + op.y.toFixed(1) + ')">' +
-            '<circle r="13" fill="#0d9488" fill-opacity="0.18" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3 2" />' +
-            '<circle r="6.5" fill="#0d9488" stroke="var(--card)" stroke-width="2" />' +
+            '<circle r="11" fill="#0d9488" fill-opacity="0.16" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="3 2" />' +
+            '<circle r="5.5" fill="#0d9488" stroke="var(--card)" stroke-width="2" />' +
           '</g>';
       }
     }
 
-    // Nearby Major Train Stations (subtle diamond/square markers, clickable)
-    let stationSvg = '<g>';
-    visibleStations.forEach(function (st) {
-      const p = project(st.lat, st.lng);
-      const isTargetStation = target && target.nearestStationId === st.id;
-      const isSelectedAsTarget = target && target.isStation && target.stationId === st.id;
-      const isOriginStation = origin && origin.type === 'station' && origin.stationId === st.id;
-      const size = (isTargetStation || isSelectedAsTarget || st.isShinkansen || st.isAirport) ? 6.5 : 5;
-      const fill = isSelectedAsTarget ? 'var(--primary)' : (isTargetStation ? '#0284c7' : 'var(--card)');
-      const stroke = isSelectedAsTarget ? 'var(--card)' : (isTargetStation || isOriginStation ? '#0284c7' : 'var(--muted-foreground)');
-
-      stationSvg +=
-        '<g data-action="select-station" data-station-id="' + esc(store, st.id) + '" class="cursor-pointer" role="button" tabindex="0">' +
-          '<title>' + esc(store, 'สถานี' + st.nameTh.replace(/^สถานี/, '') + ' (' + (st.nameJp || '') + ')') + '</title>' +
-          (isTargetStation
-            ? '<rect x="' + (p.x - 10).toFixed(1) + '" y="' + (p.y - 10).toFixed(1) + '" width="20" height="20" rx="4" fill="#0284c7" fill-opacity="0.14" stroke="#0284c7" stroke-width="1.2" transform="rotate(45 ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')" />'
-            : '') +
-          '<rect x="' + (p.x - size).toFixed(1) + '" y="' + (p.y - size).toFixed(1) + '" width="' + (size * 2) + '" height="' + (size * 2) + '" rx="2" ' +
-            'fill="' + fill + '" stroke="' + stroke + '" stroke-width="2" ' +
-            'transform="rotate(45 ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')" />' +
-        '</g>';
-
-      const shouldShowStationLabel = isTargetStation || isSelectedAsTarget || st.isShinkansen || st.isAirport || ui.zoom >= 1.35;
-      if (shouldShowStationLabel && !isSelectedAsTarget) {
-        queueLabel(p.x, p.y, st.nameTh.replace(/^สถานี/, ''), isTargetStation, {
-          fontSize: 12,
-          fontWeight: isTargetStation ? 700 : 500,
-          fill: isTargetStation ? '#0284c7' : 'var(--muted-foreground)',
-          offset: 12,
-        });
-      }
-    });
-    stationSvg += '</g>';
-    svgParts.push(stationSvg);
-
-    // Curated & Trip Places Pins (colored by category)
-    let placesSvg = '<g>';
-    plotPlaces.forEach(function (place) {
-      if (!Number.isFinite(Number(place.lat)) || !Number.isFinite(Number(place.lng))) return;
-      const p = project(place.lat, place.lng);
-      const isSelected = target && target.id === place.id;
-      const dayNums = dayStopOrderById[place.id];
-      const isInFilteredDay = ui.dayFilter !== 'all' && Array.isArray(dayNums) && dayNums.length > 0;
-      const dimmed = ui.dayFilter !== 'all' && !isInFilteredDay && !isSelected;
-      const cat = getCategoryInfo(data, place.category);
-
-      if (isInFilteredDay) {
-        // Rendered as numbered route marker below so skip duplicate dot
-        return;
-      }
-
-      placesSvg +=
-        '<g data-action="select-place" data-place-id="' + esc(store, place.id) + '" class="cursor-pointer" opacity="' + (dimmed ? '0.35' : '1') + '" role="button" tabindex="0">' +
-          '<title>' + esc(store, place.nameTh + (place.nameJp ? ' (' + place.nameJp + ')' : '')) + '</title>' +
-          (isSelected
-            ? '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="19" fill="var(--primary)" fill-opacity="0.18" stroke="var(--primary)" stroke-width="2" />' +
-              '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="12.5" fill="var(--primary)" stroke="var(--card)" stroke-width="2.5" />' +
-              '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="var(--primary-foreground)" />'
-            : '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="8.5" fill="' + esc(store, cat.color) + '" stroke="var(--card)" stroke-width="2.2" />' +
-              '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="2.8" fill="#ffffff" />') +
-        '</g>';
-
-      if (!isSelected && !dimmed) {
-        queueLabel(p.x, p.y, place.nameTh, false, {
-          fontSize: 12,
-          fontWeight: 600,
-          fill: 'var(--foreground)',
-          offset: 13,
-        });
-      }
-    });
-    placesSvg += '</g>';
-    svgParts.push(placesSvg);
-
-    // Day-filtered numbered route markers (1, 2, 3...)
+    // (c) Priority 3: Day-filtered numbered route stops (1, 2, 3...)
+    let dayPinsSvg = '';
     if (ui.dayFilter !== 'all' && plottedDayStops.length > 0) {
-      let dayPinsSvg = '<g>';
+      dayPinsSvg = '<g>';
       plottedDayStops.forEach(function (stp, idx) {
         const p = project(stp.lat, stp.lng);
         const isSelected = target && (target.id === stp.id || (target.stopId && target.stopId === stp.stopId));
@@ -1232,32 +1154,98 @@
           '<g data-action="select-place" data-place-id="' + esc(store, stp.id) + '" class="cursor-pointer" role="button" tabindex="0">' +
             '<title>' + esc(store, '#' + num + ' ' + stp.nameTh) + '</title>' +
             (isSelected
-              ? '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="20" fill="var(--primary)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2" />'
+              ? '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="18" fill="var(--primary)" fill-opacity="0.2" stroke="var(--primary)" stroke-width="1.8" />'
               : '') +
-            '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="13" fill="var(--primary)" stroke="var(--card)" stroke-width="2.5" />' +
-            '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 4.5).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">' + num + '</text>' +
+            '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="12" fill="var(--primary)" stroke="var(--card)" stroke-width="2.2" />' +
+            '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 4.2).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-foreground)">' + num + '</text>' +
           '</g>';
 
         if (!isSelected) {
           queueLabel(p.x, p.y, num + '. ' + stp.nameTh, true, {
             fontSize: 12,
-            fontWeight: 700,
+            fontWeight: 600,
             fill: 'var(--foreground)',
-            offset: 17,
+            offset: 16,
           });
         }
       });
       dayPinsSvg += '</g>';
-      svgParts.push(dayPinsSvg);
     }
 
-    // Origin badge above pins
+    // Train Stations (subtle clickable diamonds; text label ONLY when zoomed in >= 1.8)
+    let stationSvg = '<g>';
+    visibleStations.forEach(function (st) {
+      const p = project(st.lat, st.lng);
+      const isTargetStation = target && target.nearestStationId === st.id;
+      const isSelectedAsTarget = target && target.isStation && target.stationId === st.id;
+      const isOriginStation = origin && origin.type === 'station' && origin.stationId === st.id;
+      const size = (isTargetStation || isSelectedAsTarget) ? 5.5 : 4.2;
+      const fill = isSelectedAsTarget ? 'var(--primary)' : (isTargetStation ? '#0284c7' : 'var(--card)');
+      const stroke = isSelectedAsTarget ? 'var(--card)' : (isTargetStation ? '#0284c7' : 'var(--muted-foreground)');
+
+      stationSvg +=
+        '<g data-action="select-station" data-station-id="' + esc(store, st.id) + '" class="cursor-pointer" opacity="' + (isTargetStation || isSelectedAsTarget || isOriginStation ? '1' : '0.78') + '" role="button" tabindex="0">' +
+          '<title>' + esc(store, 'สถานี' + st.nameTh.replace(/^สถานี/, '') + (st.nameJp ? ' (' + st.nameJp + ')' : '')) + '</title>' +
+          '<rect x="' + (p.x - size).toFixed(1) + '" y="' + (p.y - size).toFixed(1) + '" width="' + (size * 2).toFixed(1) + '" height="' + (size * 2).toFixed(1) + '" rx="1.5" ' +
+            'fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.8" ' +
+            'transform="rotate(45 ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')" />' +
+        '</g>';
+
+      if (isZoomedIn && !isSelectedAsTarget && !isOriginStation) {
+        queueLabel(p.x, p.y, st.nameTh.replace(/^สถานี/, ''), false, {
+          fontSize: 12,
+          fontWeight: 500,
+          fill: 'var(--muted-foreground)',
+          offset: 11,
+        });
+      }
+    });
+    stationSvg += '</g>';
+    svgParts.push(stationSvg);
+
+    // Place Pins (clean clickable colored dots with <title>; labels ONLY for selected/origin/day-route or zoom >= 1.8)
+    let placesSvg = '<g>';
+    plotPlaces.forEach(function (place) {
+      if (!Number.isFinite(Number(place.lat)) || !Number.isFinite(Number(place.lng))) return;
+      const p = project(place.lat, place.lng);
+      const isSelected = target && target.id === place.id;
+      const isOriginPlace = origin && origin.type !== 'station' && Math.abs(origin.lat - place.lat) < 0.0001 && Math.abs(origin.lng - place.lng) < 0.0001;
+      const dayNums = dayStopOrderById[place.id];
+      const isInFilteredDay = ui.dayFilter !== 'all' && Array.isArray(dayNums) && dayNums.length > 0;
+      const dimmed = ui.dayFilter !== 'all' && !isInFilteredDay && !isSelected;
+      const cat = getCategoryInfo(data, place.category);
+
+      if (isInFilteredDay) return;
+
+      placesSvg +=
+        '<g data-action="select-place" data-place-id="' + esc(store, place.id) + '" class="cursor-pointer" opacity="' + (dimmed ? '0.28' : '1') + '" role="button" tabindex="0">' +
+          '<title>' + esc(store, place.nameTh + (place.nameJp ? ' (' + place.nameJp + ')' : '') + ' · ' + cat.labelTh) + '</title>' +
+          (isSelected
+            ? '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="16" fill="var(--primary)" fill-opacity="0.18" stroke="var(--primary)" stroke-width="1.8" />' +
+              '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="10" fill="var(--primary)" stroke="var(--card)" stroke-width="2.5" />' +
+              '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.5" fill="var(--primary-foreground)" />'
+            : '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="6.8" fill="' + esc(store, cat.color) + '" stroke="var(--card)" stroke-width="2" />') +
+        '</g>';
+
+      if (isZoomedIn && !isSelected && !isOriginPlace && !dimmed) {
+        queueLabel(p.x, p.y, place.nameTh, false, {
+          fontSize: 12,
+          fontWeight: 600,
+          fill: 'var(--foreground)',
+          offset: 12,
+        });
+      }
+    });
+    placesSvg += '</g>';
+    svgParts.push(placesSvg);
+
+    if (dayPinsSvg) svgParts.push(dayPinsSvg);
     if (originPinSvg) svgParts.push(originPinSvg);
 
-    // Draw all collision-resolved labels on top
+    // Collision-free labels layer
     svgParts.push('<g>' + labelDrawQueue.join('') + '</g>');
 
-    const scaleInfo = computeScaleBar(projector.kmPerSvgUnit, ui.zoom);
+    const scaleInfo = computeScaleBar(projector.kmPerSvgUnit, ui.zoom || 1);
 
     return {
       svgMarkup:
@@ -1267,13 +1255,11 @@
           svgParts.join('') +
         '</svg>',
       scaleInfo: scaleInfo,
-      plottedCount: plotPlaces.length,
-      stationCount: visibleStations.length,
     };
   }
 
   // ============================================================================
-  // 8. NAVIGATION DETAIL PANEL RENDERER
+  // 8. STREAMLINED PLACE NAVIGATION CARD
   // ============================================================================
 
   function renderOriginSelect(ctx, origin, target, placeMap, stationMap) {
@@ -1286,9 +1272,8 @@
     const selectedKey = origin ? origin.key : '';
 
     let html = '<select id="tabi-nav-origin-select" data-action="change-origin" aria-label="เลือกจุดเริ่มต้น" ' +
-      'class="w-full min-w-0 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs sm:text-sm px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">';
+      'class="flex-1 min-w-0 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs px-2.5 py-1.5 focus:outline-none focus:border-[var(--primary)]">';
 
-    // Group 1: Stops in current trip
     let tripGroup = '';
     const seenTripKeys = Object.create(null);
     days.forEach(function (day, dIdx) {
@@ -1304,10 +1289,9 @@
       });
     });
     if (tripGroup) {
-      html += '<optgroup label="จุดหมายในทริปของคุณ">' + tripGroup + '</optgroup>';
+      html += '<optgroup label="ในแผนทริปของคุณ">' + tripGroup + '</optgroup>';
     }
 
-    // Group 2: Major stations (prioritize target's city first)
     const targetCity = target ? target.city : null;
     const sortedStations = stations.slice().sort(function (a, b) {
       const aMatch = a.city === targetCity ? 0 : 1;
@@ -1325,7 +1309,6 @@
       html += '<optgroup label="สถานีรถไฟหลัก &amp; สนามบิน">' + stGroup + '</optgroup>';
     }
 
-    // Group 3: Curated places
     const sortedPlaces = places.slice().sort(function (a, b) {
       const aMatch = a.city === targetCity ? 0 : 1;
       const bMatch = b.city === targetCity ? 0 : 1;
@@ -1340,7 +1323,7 @@
       plGroup += '<option value="' + esc(store, key) + '"' + (selectedKey === key ? ' selected' : '') + '>' + esc(store, label) + '</option>';
     });
     if (plGroup) {
-      html += '<optgroup label="สถานที่ท่องเที่ยวยอดนิยม">' + plGroup + '</optgroup>';
+      html += '<optgroup label="สถานที่ยอดนิยม">' + plGroup + '</optgroup>';
     }
 
     html += '</select>';
@@ -1351,18 +1334,18 @@
     const store = ctx.store;
     const state = ctx.state;
     const data = ctx.data;
+    const ui = ctx.ui;
 
     if (!target) {
       return (
         '<div class="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-center">' +
-          '<p class="text-sm text-[var(--muted-foreground)]">เลือกสถานที่บนแผนที่หรือจากรายชื่อด้านล่างเพื่อเริ่มนำทาง</p>' +
+          '<p class="text-xs text-[var(--muted-foreground)]">แตะหมุดบนแผนที่หรือเลือกสถานที่ด้านล่างเพื่อดูข้อมูลนำทาง</p>' +
         '</div>'
       );
     }
 
     const cat = getCategoryInfo(data, target.category);
     const nearestStation = target.nearestStationId ? stationMap[target.nearestStationId] : findNearestStation(data, target.lat, target.lng);
-    const railLines = getRailLines(data);
     const exchangeRate = (state && state.trip && state.trip.exchangeRate) || (data && data.DEFAULT_EXCHANGE_RATE) || 0.23;
 
     const hasCoords = Number.isFinite(Number(target.lat)) && Number.isFinite(Number(target.lng));
@@ -1370,12 +1353,21 @@
     const distKm = (hasCoords && hasOriginCoords) ? haversineKm(origin.lat, origin.lng, target.lat, target.lng) : 0;
     const est = estimateTravel(distKm);
 
-    const originStationId = (origin && origin.stationId) ||
+    const rawOriginStationId = (origin && origin.stationId) ||
       (hasOriginCoords ? ((findNearestStation(data, origin.lat, origin.lng) || {}).id) : null) ||
       (nearestStation ? nearestStation.id : null);
     const targetStationId = nearestStation ? nearestStation.id : null;
 
-    // External map URLs
+    // Ensure train handoff always has distinct origin/dest stations when possible
+    let trainFromId = rawOriginStationId || targetStationId;
+    if (trainFromId && targetStationId && trainFromId === targetStationId) {
+      const hubs = CITY_HUB_STATION_CANDIDATES[target.city] || CITY_HUB_STATION_CANDIDATES.tokyo;
+      const altHub = hubs.find(function (id) { return stationMap[id] && id !== targetStationId; }) ||
+        (getStations(data).find(function (s) { return s.id !== targetStationId; }) || {}).id;
+      if (altHub) trainFromId = altHub;
+    }
+
+    // External map links
     const destCoord = hasCoords ? (Number(target.lat).toFixed(6) + ',' + Number(target.lng).toFixed(6)) : encodeURIComponent(target.addressJp || target.nameEn || target.nameJp || '');
     const sameOriginDest = hasCoords && hasOriginCoords && distKm < 0.03;
     const originParam = (hasOriginCoords && !sameOriginDest)
@@ -1388,218 +1380,161 @@
       : '';
     const appleMapsUrl = 'https://maps.apple.com/?daddr=' + encodeURIComponent(destCoord) + appleOriginParam + '&dirflg=r';
 
-    // Check if target is already in selectedDayId
     const days = (state && state.trip && Array.isArray(state.trip.days)) ? state.trip.days : [];
     const currentDay = days.find(function (d) { return d.id === state.selectedDayId; }) || days[0];
-    const currentDayIndex = currentDay ? days.indexOf(currentDay) + 1 : 1;
     const alreadyInToday = !!(currentDay && Array.isArray(currentDay.stops) && currentDay.stops.some(function (s) {
       return s.placeId === target.id || s.id === target.id || (target.nameTh && s.titleTh === target.nameTh);
     }));
 
-    // Station line chips
-    let stationLinesHtml = '';
-    if (nearestStation && Array.isArray(nearestStation.lines) && nearestStation.lines.length > 0) {
-      stationLinesHtml = '<div class="flex flex-wrap gap-1.5 mt-1.5">' +
-        nearestStation.lines.slice(0, 4).map(function (lid) {
-          const ln = railLines[lid];
-          const label = ln ? (ln.code ? '[' + ln.code + '] ' + ln.nameTh : ln.nameTh) : lid;
-          const dotColor = (ln && ln.color) ? ln.color : '#64748b';
-          return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">' +
-            '<span class="w-2 h-2 rounded-full shrink-0" style="background:' + esc(store, dotColor) + '"></span>' +
-            esc(store, label) +
-          '</span>';
-        }).join('') +
-      '</div>';
-    }
-
     const canSwap = !!(origin && (origin.type === 'place' || origin.type === 'station' || origin.type === 'prev-stop' || origin.type === 'stop') && !sameOriginDest);
+    const hasExtraInfo = Boolean(target.hours || target.tipsTh || target.addressJp || target.defaultCostYen > 0);
 
     return (
-      '<div class="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4 sm:p-5 flex flex-col gap-4">' +
-        // Header: Selected Destination
-        '<div class="flex items-start justify-between gap-3">' +
+      '<div class="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4 sm:p-5 flex flex-col gap-3.5">' +
+        // 1. Clean Place Title, Category & City Tag
+        '<div class="flex items-start justify-between gap-2">' +
           '<div class="min-w-0">' +
-            '<div class="flex flex-wrap items-center gap-1.5 mb-1.5">' +
-              '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)]">' +
-                '<span class="w-2 h-2 rounded-full" style="background:' + esc(store, cat.color) + '"></span>' +
+            '<div class="flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)] mb-1">' +
+              '<span class="inline-flex items-center gap-1 font-medium text-[var(--foreground)]">' +
+                '<span class="w-2 h-2 rounded-full shrink-0" style="background:' + esc(store, cat.color) + '"></span>' +
                 esc(store, cat.labelTh) +
               '</span>' +
-              '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]">' +
-                esc(store, getCityNameTh(data, target.city)) +
-              '</span>' +
+              '<span aria-hidden="true">·</span>' +
+              '<span>' + esc(store, getCityNameTh(data, target.city)) + '</span>' +
             '</div>' +
-            '<h3 class="text-lg font-bold text-[var(--foreground)] leading-snug">' + esc(store, target.nameTh) + '</h3>' +
+            '<h2 class="text-lg font-bold text-[var(--foreground)] leading-snug break-words">' + esc(store, target.nameTh) + '</h2>' +
             '<p class="text-xs text-[var(--muted-foreground)] mt-0.5 break-words">' +
               esc(store, [target.nameJp, target.nameEn].filter(Boolean).join(' · ')) +
             '</p>' +
           '</div>' +
-          '<button type="button" data-action="focus-target" title="โฟกัสจุดหมายบนแผนที่" ' +
-            'class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">' +
+          '<button type="button" data-action="focus-target" title="ซูมไปที่หมุดนี้" ' +
+            'class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">' +
             iconSvg('compass', 'w-3.5 h-3.5') +
             '<span>โฟกัส</span>' +
           '</button>' +
         '</div>' +
 
-        // Origin Selector ("จุดเริ่มต้น")
+        // 2. Compact Origin -> Destination Row + 1-Line Summary
         '<div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/60 p-3 space-y-2">' +
-          '<div class="flex items-center justify-between gap-2">' +
-            '<label for="tabi-nav-origin-select" class="text-xs font-semibold text-[var(--foreground)] flex items-center gap-1.5">' +
-              '<span class="w-2.5 h-2.5 rounded-full bg-[#0d9488] inline-block"></span>' +
-              '<span>จุดเริ่มต้น (Origin)</span>' +
-            '</label>' +
+          '<div class="flex items-center gap-2 min-w-0">' +
+            '<label for="tabi-nav-origin-select" class="shrink-0 text-xs font-medium text-[var(--muted-foreground)]">จาก:</label>' +
+            renderOriginSelect(ctx, origin, target, placeMap, stationMap) +
             (canSwap
-              ? '<button type="button" data-action="swap-origin-dest" class="inline-flex items-center gap-1 text-xs font-medium text-[var(--primary)] hover:underline">' +
-                  iconSvg('swap', 'w-3.5 h-3.5') + '<span>สลับ</span>' +
+              ? '<button type="button" data-action="swap-origin-dest" title="สลับจุดเริ่มต้นและปลายทาง" ' +
+                  'class="shrink-0 inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">' +
+                  iconSvg('swap', 'w-3.5 h-3.5') +
+                  '<span>สลับ</span>' +
                 '</button>'
               : '') +
           '</div>' +
-          renderOriginSelect(ctx, origin, target, placeMap, stationMap) +
-          (origin && origin.autoReasonTh && !ctx.ui.userExplicitOriginKey
-            ? '<p class="text-xs text-[var(--muted-foreground)]">ตั้งอัตโนมัติจาก: ' + esc(store, origin.autoReasonTh) + '</p>'
+          '<div class="text-xs text-[var(--muted-foreground)] leading-relaxed">' +
+            'ระยะห่าง <span class="font-semibold text-[var(--foreground)]">' + esc(store, formatDistanceKm(distKm)) + '</span>' +
+            ' · เดิน ~' + esc(store, formatDurationTh(est.walkMin)) +
+            ' · รถไฟ ~' + esc(store, formatDurationTh(est.transitMin)) +
+          '</div>' +
+        '</div>' +
+
+        // 3. Concise Arrival Box (Nearest Station + Exit + Walk + 1-Tap Train Route)
+        '<div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/35 p-3 flex flex-wrap items-center justify-between gap-2.5">' +
+          '<div class="min-w-0 flex-1 space-y-0.5">' +
+            (nearestStation
+              ? '<div class="text-xs font-semibold text-[var(--foreground)] flex items-center gap-1.5">' +
+                  iconSvg('train', 'w-3.5 h-3.5 text-[var(--primary)]') +
+                  '<span class="truncate">' + esc(store, 'สถานี' + nearestStation.nameTh.replace(/^สถานี/, '')) + '</span>' +
+                '</div>' +
+                '<div class="text-xs text-[var(--muted-foreground)]">' +
+                  esc(store, (target.stationExitTh || 'ทางออกหลัก') + ' · เดิน ' + String(target.walkMinutes || 5) + ' นาที') +
+                '</div>'
+              : '<div class="text-xs text-[var(--muted-foreground)]">เดินทางด้วยรถบัสหรือแท็กซี่ไปยังจุดหมาย</div>') +
+          '</div>' +
+          (targetStationId
+            ? '<button type="button" data-action="open-train-route" ' +
+                'data-from-station="' + esc(store, trainFromId || targetStationId) + '" ' +
+                'data-to-station="' + esc(store, targetStationId) + '" ' +
+                'class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold text-[var(--primary)] hover:border-[var(--primary)] transition-colors">' +
+                iconSvg('train', 'w-3.5 h-3.5') +
+                '<span>ดูเส้นทางรถไฟ</span>' +
+              '</button>'
             : '') +
         '</div>' +
 
-        // Live Distance & Travel Estimates
-        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
-          '<div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5">' +
-            '<div class="text-xs text-[var(--muted-foreground)]">ระยะทาง</div>' +
-            '<div class="text-sm font-bold text-[var(--foreground)] mt-0.5">' + esc(store, formatDistanceKm(distKm)) + '</div>' +
-          '</div>' +
-          '<div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5">' +
-            '<div class="text-xs text-[var(--muted-foreground)] flex items-center gap-1">' + iconSvg('walk', 'w-3.5 h-3.5') + '<span>เดินเท้า</span></div>' +
-            '<div class="text-sm font-bold text-[var(--foreground)] mt-0.5">' + esc(store, formatDurationTh(est.walkMin)) + '</div>' +
-          '</div>' +
-          '<div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5">' +
-            '<div class="text-xs text-[var(--muted-foreground)] flex items-center gap-1">' + iconSvg('train', 'w-3.5 h-3.5') + '<span>รถไฟ/ขนส่ง</span></div>' +
-            '<div class="text-sm font-bold text-[var(--foreground)] mt-0.5">' + esc(store, formatDurationTh(est.transitMin)) + '</div>' +
-          '</div>' +
-          '<div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5">' +
-            '<div class="text-xs text-[var(--muted-foreground)] flex items-center gap-1">' + iconSvg('taxi', 'w-3.5 h-3.5') + '<span>แท็กซี่ประมาณ</span></div>' +
-            '<div class="text-sm font-bold text-[var(--foreground)] mt-0.5">' + esc(store, est.taxiYenEstimate > 0 ? ('~' + formatYen(store, est.taxiYenEstimate)) : '¥0') + '</div>' +
-            (est.taxiYenEstimate > 0
-              ? '<div class="text-xs text-[var(--muted-foreground)]">' + esc(store, '≈ ' + formatThb(store, est.taxiYenEstimate, exchangeRate)) + '</div>'
-              : '') +
-          '</div>' +
+        // 4. Two Clear Primary Actions Side-by-Side
+        '<div class="grid grid-cols-2 gap-2">' +
+          '<a href="' + esc(store, gmapsTransitUrl) + '" target="_blank" rel="noopener noreferrer" ' +
+            'class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity text-center">' +
+            iconSvg('map-pin', 'w-3.5 h-3.5') +
+            '<span>นำทาง Google Maps</span>' +
+          '</a>' +
+          '<button type="button" data-action="open-taxi-modal" ' +
+            'class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:border-[var(--primary)] transition-colors text-center">' +
+            iconSvg('taxi', 'w-3.5 h-3.5') +
+            '<span>บัตรแท็กซี่ญี่ปุ่น</span>' +
+          '</button>' +
         '</div>' +
 
-        // Step-by-Step Arrival Guide in Thai
-        '<div class="space-y-2.5">' +
-          '<div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">ขั้นตอนการเดินทางถึงจุดหมาย</div>' +
-          '<ol class="space-y-2.5">' +
-            // Step 1
-            '<li class="flex gap-3 rounded-xl border border-[var(--border)] bg-[var(--content)]/50 p-3">' +
-              '<span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>' +
-              '<div class="min-w-0 flex-1 space-y-1.5">' +
-                '<div class="text-xs font-semibold text-[var(--foreground)]">เดินทางไปยังสถานีใกล้ที่สุด</div>' +
-                (nearestStation
-                  ? '<div class="text-sm font-semibold text-[var(--foreground)]">' +
-                      esc(store, 'สถานี' + nearestStation.nameTh.replace(/^สถานี/, '')) +
-                      (nearestStation.nameJp ? ' <span class="text-xs font-normal text-[var(--muted-foreground)]">(' + esc(store, nearestStation.nameJp) + ')</span>' : '') +
-                    '</div>' +
-                    stationLinesHtml
-                  : '<div class="text-xs text-[var(--muted-foreground)]">ใช้รถบัสหรือแท็กซี่ท้องถิ่นไปยังพิกัดด้านล่าง</div>') +
-                (targetStationId
-                  ? '<div class="pt-1">' +
-                      '<button type="button" data-action="open-train-route" ' +
-                        'data-from-station="' + esc(store, originStationId || targetStationId) + '" ' +
-                        'data-to-station="' + esc(store, targetStationId) + '" ' +
-                        'class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">' +
-                        iconSvg('train', 'w-3.5 h-3.5') +
-                        '<span>ดูเส้นทางรถไฟไปที่นี่</span>' +
-                      '</button>' +
-                    '</div>'
-                  : '') +
-              '</div>' +
-            '</li>' +
-
-            // Step 2
-            '<li class="flex gap-3 rounded-xl border border-[var(--border)] bg-[var(--content)]/50 p-3">' +
-              '<span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>' +
-              '<div class="min-w-0 flex-1 space-y-1">' +
-                '<div class="text-xs font-semibold text-[var(--foreground)]">ออกทางออกที่แนะนำ &amp; เดินต่อ</div>' +
-                '<p class="text-xs text-[var(--foreground)]">' +
-                  'ออกทาง <span class="font-semibold">' + esc(store, target.stationExitTh || 'ทางออกหลักของสถานี') + '</span> ' +
-                  'แล้วเดินต่อประมาณ <span class="font-semibold">' + esc(store, String(target.walkMinutes || 5)) + ' นาที</span>' +
-                '</p>' +
-                (target.addressJp
-                  ? '<p class="text-xs text-[var(--muted-foreground)] break-words">ที่อยู่ญี่ปุ่น: ' + esc(store, target.addressJp) + '</p>'
-                  : '') +
-              '</div>' +
-            '</li>' +
-
-            // Step 3
-            '<li class="flex gap-3 rounded-xl border border-[var(--border)] bg-[var(--content)]/50 p-3">' +
-              '<span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>' +
-              '<div class="min-w-0 flex-1 space-y-1">' +
-                '<div class="text-xs font-semibold text-[var(--foreground)]">ถึงจุดหมาย · ข้อมูลสำคัญ</div>' +
-                '<p class="text-xs text-[var(--foreground)] flex items-start gap-1.5">' +
-                  iconSvg('clock', 'w-3.5 h-3.5 mt-0.5 text-[var(--muted-foreground)]') +
-                  '<span>เวลาเปิด-ปิด: ' + esc(store, target.hours || 'เปิดทุกวัน (ควรเช็กเวลาล่วงหน้า)') + '</span>' +
-                '</p>' +
-                (target.defaultCostYen > 0
-                  ? '<p class="text-xs text-[var(--muted-foreground)]">งบประมาณ/ค่าเข้าโดยประมาณ: ' +
-                      esc(store, formatYen(store, target.defaultCostYen) + ' (' + formatThb(store, target.defaultCostYen, exchangeRate) + ')') +
-                    '</p>'
-                  : '') +
-                (target.tipsTh
-                  ? '<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">คำแนะนำ: ' + esc(store, target.tipsTh) + '</p>'
-                  : '') +
-              '</div>' +
-            '</li>' +
-          '</ol>' +
+        // 5. Subtle Secondary Actions Row (Clean Ghost / Text Links)
+        '<div class="flex flex-wrap items-center gap-x-1 gap-y-1 pt-1 border-t border-[var(--border)]">' +
+          (alreadyInToday
+            ? '<button type="button" data-action="open-itinerary" ' +
+                'class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-[var(--success)] hover:bg-[var(--content)] transition-colors">' +
+                iconSvg('check', 'w-3.5 h-3.5') +
+                '<span>อยู่ในทริปแล้ว</span>' +
+              '</button>'
+            : '<button type="button" data-action="add-to-today" ' +
+                'class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">' +
+                iconSvg('plus', 'w-3.5 h-3.5') +
+                '<span>เพิ่มลงทริป</span>' +
+              '</button>') +
+          '<a href="' + esc(store, gmapsWalkUrl) + '" target="_blank" rel="noopener noreferrer" ' +
+            'class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">' +
+            '<span>เดินเท้า (Google)</span>' +
+          '</a>' +
+          '<a href="' + esc(store, appleMapsUrl) + '" target="_blank" rel="noopener noreferrer" ' +
+            'class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">' +
+            '<span>Apple Maps</span>' +
+          '</a>' +
+          '<button type="button" data-action="copy-address" ' +
+            'class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">' +
+            iconSvg('copy', 'w-3.5 h-3.5') +
+            '<span>คัดลอกพิกัด</span>' +
+          '</button>' +
+          (hasExtraInfo
+            ? '<button type="button" data-action="toggle-place-info" aria-expanded="' + (ui.showPlaceInfo ? 'true' : 'false') + '" ' +
+                'class="ml-auto inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">' +
+                '<span>เวลาเปิด-ปิด &amp; ทิปส์</span>' +
+                iconSvg('chevron-down', 'w-3.5 h-3.5 transition-transform ' + (ui.showPlaceInfo ? 'rotate-180' : '')) +
+              '</button>'
+            : '') +
         '</div>' +
 
-        // Action Bar for Real-World Navigation
-        '<div class="space-y-2 pt-1 border-t border-[var(--border)]">' +
-          '<div class="text-xs font-semibold text-[var(--muted-foreground)]">นำทางจริงบนมือถือ &amp; เครื่องมือช่วยเดินทาง</div>' +
-          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
-            '<a href="' + esc(store, gmapsTransitUrl) + '" target="_blank" rel="noopener noreferrer" ' +
-              'class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity text-center">' +
-              iconSvg('train', 'w-4 h-4') +
-              '<span>นำทาง Google Maps (รถไฟ/ขนส่ง)</span>' +
-              iconSvg('external', 'w-3.5 h-3.5') +
-            '</a>' +
-            '<a href="' + esc(store, gmapsWalkUrl) + '" target="_blank" rel="noopener noreferrer" ' +
-              'class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity text-center">' +
-              iconSvg('walk', 'w-4 h-4') +
-              '<span>นำทาง Google Maps (เดินเท้า)</span>' +
-              iconSvg('external', 'w-3.5 h-3.5') +
-            '</a>' +
-            '<a href="' + esc(store, appleMapsUrl) + '" target="_blank" rel="noopener noreferrer" ' +
-              'class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs font-medium hover:border-[var(--primary)] transition-colors text-center">' +
-              iconSvg('map-pin', 'w-4 h-4') +
-              '<span>เปิดใน Apple Maps</span>' +
-              iconSvg('external', 'w-3.5 h-3.5') +
-            '</a>' +
-            '<button type="button" data-action="open-taxi-modal" ' +
-              'class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--primary)] bg-[var(--card)] text-[var(--primary)] text-xs font-semibold hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition-colors">' +
-              iconSvg('card', 'w-4 h-4') +
-              '<span>บัตรแสดงคนขับแท็กซี่ / ถามทาง</span>' +
-            '</button>' +
-            '<button type="button" data-action="copy-address" ' +
-              'class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs font-medium hover:border-[var(--primary)] transition-colors">' +
-              iconSvg('copy', 'w-4 h-4') +
-              '<span>คัดลอกที่อยู่ญี่ปุ่น &amp; พิกัด</span>' +
-            '</button>' +
-            (alreadyInToday
-              ? '<button type="button" data-action="open-itinerary" ' +
-                  'class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--success)] text-xs font-semibold">' +
-                  iconSvg('check', 'w-4 h-4') +
-                  '<span>อยู่ในทริปวันที่ ' + currentDayIndex + ' แล้ว</span>' +
-                '</button>'
-              : '<button type="button" data-action="add-to-today" ' +
-                  'class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs font-semibold hover:border-[var(--primary)] transition-colors">' +
-                  iconSvg('plus', 'w-4 h-4') +
-                  '<span>เพิ่มลงทริปวันนี้ (วันที่ ' + currentDayIndex + ')</span>' +
-                '</button>') +
-          '</div>' +
-        '</div>' +
+        // Collapsible Hours & Tips Drawer
+        (hasExtraInfo && ui.showPlaceInfo
+          ? '<div class="rounded-xl bg-[var(--content)]/50 px-3 py-2.5 space-y-1.5 text-xs text-[var(--muted-foreground)]">' +
+              (target.hours
+                ? '<div class="flex items-start gap-1.5 text-[var(--foreground)]">' +
+                    iconSvg('clock', 'w-3.5 h-3.5 mt-0.5 text-[var(--muted-foreground)]') +
+                    '<span>' + esc(store, target.hours) + '</span>' +
+                  '</div>'
+                : '') +
+              (target.defaultCostYen > 0
+                ? '<div>ค่าเข้า/งบโดยประมาณ: <span class="text-[var(--foreground)] font-medium">' +
+                    esc(store, formatYen(store, target.defaultCostYen) + ' (' + formatThb(store, target.defaultCostYen, exchangeRate) + ')') +
+                  '</span></div>'
+                : '') +
+              (target.tipsTh
+                ? '<div class="leading-relaxed">' + esc(store, target.tipsTh) + '</div>'
+                : '') +
+              (target.addressJp
+                ? '<div class="break-words">ที่อยู่: ' + esc(store, target.addressJp) + '</div>'
+                : '') +
+            '</div>'
+          : '') +
       '</div>'
     );
   }
 
   // ============================================================================
-  // 9. SEARCHABLE PLACE DIRECTORY RENDERER
+  // 9. MINIMAL PLACE DIRECTORY
   // ============================================================================
 
   function getFilteredDirectoryPlaces(ctx, stationMap) {
@@ -1633,8 +1568,8 @@
 
     if (list.length === 0) {
       return (
-        '<div class="col-span-full rounded-xl border border-[var(--border)] bg-[var(--content)] p-6 text-center">' +
-          '<p class="text-sm text-[var(--muted-foreground)]">ไม่พบสถานที่ที่ตรงกับคำค้นหา ลองเปลี่ยนคำค้นหรือหมวดหมู่</p>' +
+        '<div class="col-span-full rounded-xl border border-[var(--border)] bg-[var(--content)]/50 p-6 text-center">' +
+          '<p class="text-xs text-[var(--muted-foreground)]">ไม่พบสถานที่ที่ตรงกับคำค้นหา</p>' +
         '</div>'
       );
     }
@@ -1648,100 +1583,102 @@
       const distText = hasOrigin ? formatDistanceKm(haversineKm(origin.lat, origin.lng, p.lat, p.lng)) : '';
 
       return (
-        '<div class="rounded-xl border ' + (isSelected ? 'border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'border-[var(--border)]') + ' bg-[var(--content)] p-3.5 flex flex-col justify-between gap-3 transition-colors">' +
-          '<div class="space-y-1.5">' +
-            '<div class="flex items-start justify-between gap-2">' +
-              '<div class="min-w-0">' +
-                '<div class="text-sm font-bold text-[var(--foreground)] leading-snug">' + esc(store, p.nameTh) + '</div>' +
-                '<div class="text-xs text-[var(--muted-foreground)] truncate">' + esc(store, [p.nameJp, p.nameEn].filter(Boolean).join(' · ')) + '</div>' +
-              '</div>' +
-              '<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">' +
-                '<span class="w-2 h-2 rounded-full" style="background:' + esc(store, cat.color) + '"></span>' +
-                esc(store, cat.labelTh) +
-              '</span>' +
+        '<button type="button" data-action="navigate-place" data-place-id="' + esc(store, p.id) + '" ' +
+          'class="w-full text-left rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors ' +
+            (isSelected
+              ? 'border-[var(--primary)] bg-[var(--content)]'
+              : 'border-[var(--card-border)] bg-[var(--card)] hover:bg-[var(--content)]/70 hover:border-[var(--border)]') + '">' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="w-2 h-2 rounded-full shrink-0" style="background:' + esc(store, cat.color) + '"></span>' +
+              '<span class="text-sm font-semibold text-[var(--foreground)] truncate">' + esc(store, p.nameTh) + '</span>' +
+              (p.nameJp
+                ? '<span class="text-xs text-[var(--muted-foreground)] truncate hidden sm:inline">' + esc(store, p.nameJp) + '</span>'
+                : '') +
             '</div>' +
-            '<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--muted-foreground)]">' +
-              '<span>' + esc(store, getCityNameTh(data, p.city)) + '</span>' +
-              (st ? '<span>· สถานี' + esc(store, st.nameTh.replace(/^สถานี/, '')) + ' (เดิน ' + esc(store, String(p.walkMinutes || 5)) + ' นาที)</span>' : '') +
-              (distText ? '<span>· ห่าง ' + esc(store, distText) + '</span>' : '') +
+            '<div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5 pl-4">' +
+              esc(store, getCityNameTh(data, p.city)) +
+              (st ? ' · สถานี' + esc(store, st.nameTh.replace(/^สถานี/, '')) : '') +
+              (distText ? ' · ' + esc(store, distText) : '') +
             '</div>' +
           '</div>' +
-          '<div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">' +
-            '<span class="text-xs text-[var(--muted-foreground)] truncate">' + esc(store, p.hours || '') + '</span>' +
-            '<button type="button" data-action="navigate-place" data-place-id="' + esc(store, p.id) + '" ' +
-              'class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ' +
-                (isSelected ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]') +
-                ' text-xs font-semibold hover:opacity-90 transition-opacity">' +
-              iconSvg('compass', 'w-3.5 h-3.5') +
-              '<span>' + (isSelected ? 'กำลังดูอยู่' : 'นำทาง') + '</span>' +
-            '</button>' +
-          '</div>' +
-        '</div>'
+          '<span class="shrink-0 text-xs font-medium ' + (isSelected ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]') + '">' +
+            (isSelected ? 'เลือกอยู่' : 'ดูแผนที่ →') +
+          '</span>' +
+        '</button>'
       );
     }).join('');
   }
 
   // ============================================================================
-  // 10. TAXI / ASK-DIRECTIONS MODAL RENDERER
+  // 10. JAPANESE TAXI CARD MODAL
   // ============================================================================
 
-  function renderTaxiModal(ctx, target, stationMap) {
+  function renderTaxiModal(ctx, target, origin, stationMap) {
     if (!ctx.ui.showTaxiModal || !target) return '';
     const store = ctx.store;
     const nearestStation = target.nearestStationId ? stationMap[target.nearestStationId] : null;
     const jpName = target.nameJp || target.nameEn || target.nameTh;
     const jpAddr = target.addressJp || '住所情報なし';
+    const hasCoords = Number.isFinite(Number(target.lat)) && Number.isFinite(Number(target.lng));
+    const hasOrigin = origin && Number.isFinite(Number(origin.lat)) && Number.isFinite(Number(origin.lng));
+    const est = (hasCoords && hasOrigin) ? estimateTravel(haversineKm(origin.lat, origin.lng, target.lat, target.lng)) : null;
 
     return (
-      '<div data-action="close-taxi-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="บัตรแสดงคนขับแท็กซี่และถามทาง">' +
-        '<div class="w-full max-w-lg rounded-2xl border-2 border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-2xl overflow-hidden">' +
-          '<div class="flex items-center justify-between gap-3 px-5 py-3.5 bg-[var(--primary)] text-[var(--primary-foreground)]">' +
-            '<div class="flex items-center gap-2 text-sm font-bold">' +
-              iconSvg('taxi', 'w-5 h-5') +
-              '<span>บัตรแสดงคนขับแท็กซี่ / ถามทาง</span>' +
+      '<div data-action="close-taxi-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="บัตรแท็กซี่ญี่ปุ่น">' +
+        '<div class="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-2xl overflow-hidden">' +
+          '<div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--border)]">' +
+            '<div class="flex items-center gap-2 text-xs font-semibold text-[var(--muted-foreground)]">' +
+              iconSvg('taxi', 'w-4 h-4 text-[var(--primary)]') +
+              '<span>บัตรแท็กซี่ญี่ปุ่น · ยื่นให้คนขับดู</span>' +
             '</div>' +
             '<button type="button" data-action="close-taxi-modal" aria-label="ปิดหน้าต่าง" ' +
-              'class="p-1.5 rounded-lg hover:bg-black/15 transition-colors">' +
-              iconSvg('close', 'w-5 h-5') +
+              'class="p-1 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">' +
+              iconSvg('close', 'w-4 h-4') +
             '</button>' +
           '</div>' +
-          '<div class="p-5 sm:p-6 space-y-5">' +
-            '<div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 text-center space-y-1">' +
-              '<p class="text-xl sm:text-2xl font-bold text-[var(--foreground)] tracking-wide">すみません、ここへ行きたいです。</p>' +
-              '<p class="text-xs text-[var(--muted-foreground)]">Sumimasen, koko e ikitai desu. (ขอโทษครับ/ค่ะ ต้องการไปที่นี่ครับ/ค่ะ)</p>' +
+
+          '<div class="p-5 space-y-4">' +
+            '<div class="rounded-xl bg-[var(--content)] p-3.5 text-center space-y-1">' +
+              '<p class="text-lg sm:text-xl font-bold text-[var(--foreground)]">すみません、ここへ行きたいです。</p>' +
+              '<p class="text-xs text-[var(--muted-foreground)]">Sumimasen, koko e ikitai desu. (ขอไปส่งที่นี่ครับ/ค่ะ)</p>' +
             '</div>' +
 
-            '<div class="space-y-2 text-center py-2">' +
-              '<div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">目的地 · จุดหมายปลายทาง</div>' +
-              '<div class="text-3xl sm:text-4xl font-extrabold text-[var(--foreground)] leading-tight break-words">' +
+            '<div class="text-center py-2 space-y-1.5">' +
+              '<div class="text-xs text-[var(--muted-foreground)]">目的地 · จุดหมายปลายทาง</div>' +
+              '<div class="text-2xl sm:text-3xl font-extrabold text-[var(--foreground)] leading-snug break-words">' +
                 esc(store, jpName) +
               '</div>' +
-              '<div class="text-sm font-medium text-[var(--muted-foreground)]">' +
+              '<div class="text-xs text-[var(--muted-foreground)]">' +
                 esc(store, [target.nameTh, target.nameEn].filter(Boolean).join(' · ')) +
               '</div>' +
             '</div>' +
 
-            '<div class="rounded-xl border-2 border-[var(--border)] bg-[var(--content)] p-4 space-y-2">' +
-              '<div class="text-xs font-semibold text-[var(--muted-foreground)]">住所 (ที่อยู่ภาษาญี่ปุ่น)</div>' +
-              '<div class="text-base sm:text-lg font-bold text-[var(--foreground)] leading-relaxed break-words">' +
+            '<div class="rounded-xl border border-[var(--border)] bg-[var(--content)]/60 p-3.5 space-y-2">' +
+              '<div class="text-xs text-[var(--muted-foreground)]">住所 · ที่อยู่ภาษาญี่ปุ่น</div>' +
+              '<div class="text-base font-bold text-[var(--foreground)] leading-relaxed break-words">' +
                 esc(store, jpAddr) +
               '</div>' +
               (nearestStation
-                ? '<div class="pt-2 border-t border-[var(--border)] text-sm text-[var(--foreground)]">' +
-                    '<span class="text-xs text-[var(--muted-foreground)]">最寄り駅 (สถานีใกล้สุด): </span>' +
-                    '<span class="font-bold">' + esc(store, nearestStation.nameJp || nearestStation.nameTh) + '</span>' +
+                ? '<div class="pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">' +
+                    '最寄り駅: <span class="font-semibold text-[var(--foreground)]">' + esc(store, nearestStation.nameJp || nearestStation.nameTh) + '</span>' +
+                  '</div>'
+                : '') +
+              (est && est.taxiYenEstimate > 0
+                ? '<div class="text-xs text-[var(--muted-foreground)]">' +
+                    'ค่าแท็กซี่โดยประมาณจากจุดเริ่มต้น: <span class="font-medium text-[var(--foreground)]">~' + esc(store, formatYen(store, est.taxiYenEstimate)) + '</span>' +
                   '</div>'
                 : '') +
             '</div>' +
 
-            '<div class="flex flex-wrap items-center justify-end gap-2 pt-1">' +
+            '<div class="flex items-center justify-end gap-2 pt-1">' +
               '<button type="button" data-action="copy-address" ' +
-                'class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)]">' +
-                iconSvg('copy', 'w-4 h-4') +
-                '<span>คัดลอกที่อยู่ญี่ปุ่น</span>' +
+                'class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-colors">' +
+                iconSvg('copy', 'w-3.5 h-3.5') +
+                '<span>คัดลอกที่อยู่</span>' +
               '</button>' +
               '<button type="button" data-action="close-taxi-modal" ' +
-                'class="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90">' +
+                'class="inline-flex items-center px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">' +
                 '<span>ปิด</span>' +
               '</button>' +
             '</div>' +
@@ -1754,6 +1691,41 @@
   // ============================================================================
   // 11. FULL MODULE RENDERER
   // ============================================================================
+
+  function applyDayFilterCitySwitch(ctx, dayId) {
+    const ui = ctx.ui;
+    ui.dayFilter = dayId;
+    if (dayId !== 'all') {
+      const days = (ctx.state && ctx.state.trip && Array.isArray(ctx.state.trip.days)) ? ctx.state.trip.days : [];
+      const d = days.find(function (item) { return item.id === dayId; });
+      if (d && d.city) {
+        ui.activeCity = d.city;
+      }
+      if (d && Array.isArray(d.stops) && d.stops.length > 0) {
+        const pMap = ctx.placeMap || buildPlaceMap(ctx.data);
+        const sMap = ctx.stationMap || buildStationMap(ctx.data);
+        const citySet = Object.create(null);
+        let cityCount = 0;
+        let firstCity = null;
+        d.stops.forEach(function (stp) {
+          const norm = normalizeStopAsPlace(stp, d, pMap, sMap);
+          if (norm && norm.city && !citySet[norm.city]) {
+            citySet[norm.city] = true;
+            cityCount++;
+            if (!firstCity) firstCity = norm.city;
+          }
+        });
+        if (cityCount > 1) {
+          ui.activeCity = 'all';
+        } else if (firstCity) {
+          ui.activeCity = firstCity;
+        }
+      }
+    }
+    ui.zoom = 1;
+    ui.centerX = VIEW_W / 2;
+    ui.centerY = VIEW_H / 2;
+  }
 
   function renderFull(ctx) {
     const container = ctx.container;
@@ -1768,26 +1740,24 @@
     const days = (state && state.trip && Array.isArray(state.trip.days)) ? state.trip.days : [];
 
     // Sync external navTargetPlaceId / navOriginPlaceId changes (e.g., clicking "นำทาง" from Itinerary)
-    const incomingTargetId = state && state.navTargetPlaceId ? state.navTargetPlaceId : null;
-    const incomingOriginId = state && state.navOriginPlaceId ? state.navOriginPlaceId : null;
+    const incomingTargetId = (state && state.navTargetPlaceId) ? state.navTargetPlaceId : null;
+    const incomingOriginId = (state && state.navOriginPlaceId) ? state.navOriginPlaceId : null;
     const originChangedExternally = incomingOriginId !== ui.lastSyncedOriginId;
     const targetChangedExternally = incomingTargetId && incomingTargetId !== ui.lastSyncedTargetId;
 
     if (originChangedExternally && !targetChangedExternally) {
       ui.lastSyncedOriginId = incomingOriginId;
-      ui.preferSmartOrigin = false;
+      ui.preferSmartOrigin = !incomingOriginId;
     }
 
     if (targetChangedExternally) {
       const hadPreviousTarget = ui.lastSyncedTargetId !== null;
       ui.lastSyncedTargetId = incomingTargetId;
-      if (originChangedExternally && hadPreviousTarget) {
-        // Both target and origin were explicitly provided together
+      if (originChangedExternally && hadPreviousTarget && incomingOriginId) {
         ui.lastSyncedOriginId = incomingOriginId;
         ui.userExplicitOriginKey = incomingOriginId;
         ui.preferSmartOrigin = false;
       } else {
-        // Target changed without a new origin -> compute smart default (prev stop on same day or city hub)
         ui.lastSyncedOriginId = incomingOriginId;
         ui.userExplicitOriginKey = null;
         ui.preferSmartOrigin = true;
@@ -1801,8 +1771,12 @@
       }
     }
 
-    // Validate dayFilter still exists in trip.days
-    if (ui.dayFilter !== 'all' && !days.some(function (d) { return d.id === ui.dayFilter; })) {
+    // Check if the trip actually has any stops for day route filtering
+    const daysWithStopsCount = days.reduce(function (acc, d) {
+      return acc + ((d && Array.isArray(d.stops) && d.stops.length > 0) ? 1 : 0);
+    }, 0);
+
+    if (daysWithStopsCount === 0 || (ui.dayFilter !== 'all' && !days.some(function (d) { return d.id === ui.dayFilter; }))) {
       ui.dayFilter = 'all';
     }
 
@@ -1810,32 +1784,24 @@
     const originKeyToUse = ui.userExplicitOriginKey || (ui.preferSmartOrigin ? null : incomingOriginId);
     const origin = resolveOriginEntity(originKeyToUse, target, state, data, placeMap, stationMap, ui.dayFilter);
 
-    // Resolve day route stops when a specific day pill is active
+    // Resolve day route stops when a specific day is filtered
     let dayRouteStops = [];
     let activeDayObj = null;
-    let totalDayRouteKm = 0;
     if (ui.dayFilter !== 'all') {
       activeDayObj = days.find(function (d) { return d.id === ui.dayFilter; }) || null;
       if (activeDayObj && Array.isArray(activeDayObj.stops)) {
         dayRouteStops = activeDayObj.stops
           .map(function (s) { return normalizeStopAsPlace(s, activeDayObj, placeMap, stationMap); })
           .filter(function (s) { return s && Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng)); });
-        for (let i = 0; i < dayRouteStops.length - 1; i++) {
-          totalDayRouteKm += haversineKm(
-            dayRouteStops[i].lat, dayRouteStops[i].lng,
-            dayRouteStops[i + 1].lat, dayRouteStops[i + 1].lng
-          );
-        }
       }
     }
 
-    // Save resolved context references for event handlers
     ctx.resolvedTarget = target;
     ctx.resolvedOrigin = origin;
     ctx.placeMap = placeMap;
     ctx.stationMap = stationMap;
 
-    const mapResult = renderSvgMap(ctx, target, origin, dayRouteStops, placeMap, stationMap);
+    const mapResult = renderSvgMap(ctx, target, origin, dayRouteStops);
     const categories = (data && Array.isArray(data.PLACE_CATEGORIES) && data.PLACE_CATEGORIES.length > 0)
       ? data.PLACE_CATEGORIES
       : Object.keys(CATEGORY_FALLBACK).map(function (id) {
@@ -1844,107 +1810,90 @@
 
     const filteredDirCount = getFilteredDirectoryPlaces(ctx, stationMap).length;
 
-    // City switcher pills
+    // 1. Single Clean Top Row: City Pills + Optional Compact Day Route Select
     const cityPillsHtml = cities.map(function (c) {
       const active = ui.activeCity === c.id;
       return (
         '<button type="button" data-action="select-city" data-city-id="' + esc(store, c.id) + '" ' +
-          'class="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ' +
+          'class="px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ' +
             (active
               ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-              : 'bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--primary)]') + '">' +
-          esc(store, c.nameTh) +
+              : 'bg-[var(--card)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]') + '">' +
+          esc(store, getCityPillLabel(c)) +
         '</button>'
       );
     }).join('');
 
-    // Day filter pills
-    const dayPillsHtml =
-      '<button type="button" data-action="select-day-filter" data-day-id="all" ' +
-        'class="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ' +
-          (ui.dayFilter === 'all'
-            ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--primary)]'
-            : 'bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]') + '">' +
-        'สถานที่ทั้งหมด' +
-      '</button>' +
-      days.map(function (d, idx) {
-        const active = ui.dayFilter === d.id;
-        return (
-          '<button type="button" data-action="select-day-filter" data-day-id="' + esc(store, d.id) + '" ' +
-            'class="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ' +
-              (active
-                ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--primary)]'
-                : 'bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]') + '">' +
-            esc(store, 'วันที่ ' + (idx + 1)) +
-          '</button>'
-        );
-      }).join('');
+    let dayFilterSelectHtml = '';
+    if (daysWithStopsCount > 0) {
+      dayFilterSelectHtml =
+        '<select data-action="change-day-filter" aria-label="แสดงหมุดตามวันในทริป" ' +
+          'class="shrink-0 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs px-3 py-1.5 focus:outline-none focus:border-[var(--primary)]">' +
+          '<option value="all"' + (ui.dayFilter === 'all' ? ' selected' : '') + '>แสดงหมุด: ทั้งหมด</option>' +
+          days.map(function (d, idx) {
+            const count = Array.isArray(d.stops) ? d.stops.length : 0;
+            if (count === 0 && ui.dayFilter !== d.id) return '';
+            return '<option value="' + esc(store, d.id) + '"' + (ui.dayFilter === d.id ? ' selected' : '') + '>' +
+              esc(store, 'เฉพาะวันที่ ' + (idx + 1) + ' (' + count + ' จุด)') +
+            '</option>';
+          }).join('') +
+        '</select>';
+    }
 
-    // Day route strip (when a specific day is filtered)
-    let dayRouteStripHtml = '';
-    if (ui.dayFilter !== 'all' && activeDayObj) {
-      dayRouteStripHtml =
-        '<div class="px-4 py-3 border-t border-[var(--border)] bg-[var(--content)]/60 space-y-2">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 text-xs">' +
-            '<span class="font-semibold text-[var(--foreground)] flex items-center gap-1.5">' +
-              iconSvg('route', 'w-4 h-4 text-[var(--primary)]') +
-              '<span>เส้นทาง ' + esc(store, activeDayObj.title || 'ทริปวันนี้') + ' (' + dayRouteStops.length + ' จุด)</span>' +
-            '</span>' +
-            '<span class="text-[var(--muted-foreground)]">ระยะรวมประมาณ ' + esc(store, formatDistanceKm(totalDayRouteKm)) + '</span>' +
+    // Compact bottom strip under map: either Day Route sequence (when dayFilter active) or Minimal Legend
+    let mapFooterHtml = '';
+    if (ui.dayFilter !== 'all' && activeDayObj && dayRouteStops.length > 0) {
+      mapFooterHtml =
+        '<div class="px-3.5 py-2 border-t border-[var(--border)] bg-[var(--content)]/40 flex items-center gap-1.5 overflow-x-auto">' +
+          dayRouteStops.map(function (stp, idx) {
+            const isSel = target && target.id === stp.id;
+            return (
+              (idx > 0 ? '<span class="text-xs text-[var(--muted-foreground)] shrink-0" aria-hidden="true">→</span>' : '') +
+              '<button type="button" data-action="select-place" data-place-id="' + esc(store, stp.id) + '" ' +
+                'class="shrink-0 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-colors ' +
+                  (isSel
+                    ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+                    : 'bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">' +
+                '<span>' + (idx + 1) + '. ' + esc(store, stp.nameTh) + '</span>' +
+              '</button>'
+            );
+          }).join('') +
+        '</div>';
+    } else {
+      mapFooterHtml =
+        '<div class="px-3.5 py-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">' +
+          '<div class="flex flex-wrap items-center gap-x-3 gap-y-1">' +
+            categories.map(function (c) {
+              return (
+                '<span class="inline-flex items-center gap-1">' +
+                  '<span class="w-2 h-2 rounded-full inline-block" style="background:' + esc(store, c.color || '#6366f1') + '"></span>' +
+                  esc(store, c.labelTh) +
+                '</span>'
+              );
+            }).join('') +
           '</div>' +
-          (dayRouteStops.length > 0
-            ? '<div class="flex flex-wrap items-center gap-1.5">' +
-                dayRouteStops.map(function (stp, idx) {
-                  const isSel = target && target.id === stp.id;
-                  return (
-                    (idx > 0 ? '<span class="text-xs text-[var(--muted-foreground)]" aria-hidden="true">→</span>' : '') +
-                    '<button type="button" data-action="select-place" data-place-id="' + esc(store, stp.id) + '" ' +
-                      'class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-colors ' +
-                        (isSel
-                          ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                          : 'bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]') + '">' +
-                      '<span class="font-bold">' + (idx + 1) + '.</span>' +
-                      '<span>' + esc(store, stp.nameTh) + '</span>' +
-                    '</button>'
-                  );
-                }).join('') +
-              '</div>'
-            : '<p class="text-xs text-[var(--muted-foreground)]">ยังไม่มีจุดหมายที่มีพิกัดในวันนี้</p>') +
+          '<span class="hidden sm:inline">แตะหมุดเพื่อเลือก · ลากเพื่อเลื่อน</span>' +
         '</div>';
     }
 
-    // Category legend pills
-    const legendHtml = categories.map(function (c) {
-      return (
-        '<span class="inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)]">' +
-          '<span class="w-2.5 h-2.5 rounded-full inline-block" style="background:' + esc(store, c.color || '#6366f1') + '"></span>' +
-          esc(store, c.labelTh) +
-        '</span>'
-      );
-    }).join('') +
-      '<span class="inline-flex items-center gap-1 text-xs text-[var(--muted-foreground)]">' +
-        '<span class="w-2.5 h-2.5 inline-block rotate-45 border-2 border-[var(--muted-foreground)] bg-[var(--card)]"></span>' +
-        'สถานีรถไฟ' +
-      '</span>';
-
-    // Directory category filter chips
+    // Minimal directory category chips
     const dirCatChipsHtml =
       '<button type="button" data-action="select-dir-category" data-category-id="all" ' +
-        'class="px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ' +
+        'class="px-2.5 py-1 rounded-full text-xs font-medium transition-colors whitespace-nowrap ' +
           (ui.categoryFilter === 'all'
-            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-            : 'bg-[var(--content)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]') + '">' +
-        'ทุกหมวดหมู่' +
+            ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--foreground)]/20'
+            : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)]') + '">' +
+        'ทั้งหมด' +
       '</button>' +
       categories.map(function (c) {
         const active = ui.categoryFilter === c.id;
         return (
           '<button type="button" data-action="select-dir-category" data-category-id="' + esc(store, c.id) + '" ' +
-            'class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ' +
+            'class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-colors whitespace-nowrap ' +
               (active
-                ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
-                : 'bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--primary)]') + '">' +
-            '<span class="w-2 h-2 rounded-full" style="background:' + esc(store, active ? 'currentColor' : (c.color || '#6366f1')) + '"></span>' +
+                ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--foreground)]/20'
+                : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)]') + '">' +
+            '<span class="w-2 h-2 rounded-full shrink-0" style="background:' + esc(store, c.color || '#6366f1') + '"></span>' +
             esc(store, c.labelTh) +
           '</button>'
         );
@@ -1952,129 +1901,90 @@
 
     container.innerHTML =
       '<div class="space-y-4">' +
-        // Top Region & Day Controls Card
-        '<section class="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-3">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2">' +
-            '<div>' +
-              '<h2 class="text-base sm:text-lg font-bold text-[var(--foreground)] flex items-center gap-2">' +
-                iconSvg('map-pin', 'w-5 h-5 text-[var(--primary)]') +
-                '<span>แผนที่ &amp; นำทางสถานที่ญี่ปุ่น</span>' +
-              '</h2>' +
-              '<p class="text-xs text-[var(--muted-foreground)] mt-0.5">แผนที่เวกเตอร์ใช้งานออฟไลน์ได้ 100% พร้อมวิธีเดินทางจากสถานีและลิงก์เปิดนำทางจริง</p>' +
-            '</div>' +
-            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">' +
-              '<span>แสดง ' + mapResult.plottedCount + ' สถานที่ · ' + mapResult.stationCount + ' สถานี</span>' +
-            '</span>' +
-          '</div>' +
-
-          // City Switcher
-          '<div class="flex items-center gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="เลือกเมือง">' +
+        // Top Bar: Single Clean Row combining City Pills & Optional Compact Day Route Select
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-1.5 overflow-x-auto max-w-full pb-0.5" role="tablist" aria-label="เลือกเมือง">' +
             cityPillsHtml +
           '</div>' +
+          dayFilterSelectHtml +
+        '</div>' +
 
-          // Day Filter Strip
-          '<div class="flex items-center gap-1.5 overflow-x-auto pt-1 border-t border-[var(--border)]" aria-label="กรองเส้นทางตามวัน">' +
-            '<span class="text-xs font-medium text-[var(--muted-foreground)] shrink-0 mr-1">เส้นทางทริป:</span>' +
-            dayPillsHtml +
-          '</div>' +
-        '</section>' +
-
-        // Main 2-column grid: SVG Map + Navigation Detail Panel
+        // Main 2-Column Layout: Minimal SVG Map + Streamlined Place Navigation Card
         '<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">' +
           // Map Card
           '<section class="lg:col-span-7 rounded-2xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">' +
-            '<div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[var(--border)] bg-[var(--content)]/50">' +
-              '<div class="text-xs font-semibold text-[var(--foreground)]">' +
-                'โซน: ' + esc(store, getCityNameTh(data, ui.activeCity)) +
-                ' <span class="text-[var(--muted-foreground)] font-normal">(แตะหมุดเพื่อดูวิธีเดินทาง · ลากเพื่อเลื่อนแผนที่)</span>' +
-              '</div>' +
-              '<div class="flex items-center gap-1.5">' +
+            '<div class="relative w-full aspect-[4/3] sm:aspect-[16/11] bg-[var(--content)]/60 overflow-hidden">' +
+              mapResult.svgMarkup +
+
+              // Floating Minimal Zoom Controls (Top-Right Corner)
+              '<div class="absolute top-2.5 right-2.5 inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur-sm shadow-sm overflow-hidden">' +
                 '<button type="button" data-action="zoom-out" aria-label="ซูมออก" ' +
-                  'class="w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center justify-center hover:border-[var(--primary)]">' +
+                  'class="w-7 h-7 flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">' +
                   iconSvg('minus', 'w-3.5 h-3.5') +
                 '</button>' +
-                '<span class="min-w-[44px] text-center text-xs font-semibold text-[var(--foreground)]">' + Math.round((ui.zoom || 1) * 100) + '%</span>' +
                 '<button type="button" data-action="zoom-in" aria-label="ซูมเข้า" ' +
-                  'class="w-7 h-7 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] flex items-center justify-center hover:border-[var(--primary)]">' +
+                  'class="w-7 h-7 flex items-center justify-center text-[var(--foreground)] border-l border-[var(--border)] hover:bg-[var(--content)] transition-colors">' +
                   iconSvg('plus', 'w-3.5 h-3.5') +
                 '</button>' +
                 '<button type="button" data-action="zoom-reset" ' +
-                  'class="inline-flex items-center gap-1 px-2.5 h-7 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)]">' +
-                  iconSvg('reset', 'w-3.5 h-3.5') +
+                  'class="px-2.5 h-7 flex items-center gap-1 text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] border-l border-[var(--border)] hover:bg-[var(--content)] transition-colors">' +
                   '<span>รีเซ็ต</span>' +
                 '</button>' +
               '</div>' +
-            '</div>' +
 
-            // Map Viewport
-            '<div class="relative w-full aspect-[4/3] sm:aspect-[16/11] bg-[var(--content)] overflow-hidden">' +
-              mapResult.svgMarkup +
-              // Compass rose badge (top-right)
-              '<div class="pointer-events-none absolute top-3 right-3 w-9 h-9 rounded-full border border-[var(--border)] bg-[var(--card)]/90 flex flex-col items-center justify-center shadow-sm">' +
-                '<span class="text-xs font-bold leading-none text-[var(--primary)]">N</span>' +
-                '<span class="text-xs leading-none text-[var(--muted-foreground)]">▲</span>' +
-              '</div>' +
-              // Dynamic Scale Bar (bottom-left)
-              '<div class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)]/90 shadow-sm flex items-center gap-2">' +
-                '<div class="h-1.5 border-b-2 border-l-2 border-r-2 border-[var(--foreground)]" style="width:' + mapResult.scaleInfo.widthPx + 'px"></div>' +
-                '<span class="text-xs font-semibold text-[var(--foreground)]">' + esc(store, mapResult.scaleInfo.label) + '</span>' +
+              // Minimal Scale Bar (Bottom-Left Corner)
+              '<div class="pointer-events-none absolute bottom-2.5 left-2.5 px-2 py-1 rounded-lg bg-[var(--card)]/85 backdrop-blur-sm border border-[var(--border)] flex items-center gap-1.5">' +
+                '<div class="h-1 border-b border-l border-r border-[var(--muted-foreground)]" style="width:' + mapResult.scaleInfo.widthPx + 'px"></div>' +
+                '<span class="text-xs text-[var(--muted-foreground)]">' + esc(store, mapResult.scaleInfo.label) + '</span>' +
               '</div>' +
             '</div>' +
 
-            // Day Route Strip (if active)
-            dayRouteStripHtml +
-
-            // Legend Footer
-            '<div class="px-4 py-2.5 border-t border-[var(--border)] flex flex-wrap items-center gap-x-3.5 gap-y-1.5">' +
-              legendHtml +
-            '</div>' +
+            mapFooterHtml +
           '</section>' +
 
-          // Navigation Detail Panel
+          // Streamlined Place Navigation Card
           '<section id="tabi-nav-detail-panel" class="lg:col-span-5">' +
             renderDetailPanel(ctx, target, origin, placeMap, stationMap) +
           '</section>' +
         '</div>' +
 
-        // Searchable Place Directory
-        '<section class="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4 sm:p-5 space-y-4">' +
-          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-            '<div>' +
-              '<h3 class="text-base font-bold text-[var(--foreground)]">ค้นหาสถานที่ยอดนิยมในญี่ปุ่น</h3>' +
-              '<p id="tabi-nav-directory-count" class="text-xs text-[var(--muted-foreground)] mt-0.5">พบ ' + filteredDirCount + ' สถานที่ (ค้นหาได้ทั้งภาษาไทย อังกฤษ และญี่ปุ่น)</p>' +
+        // Minimal Place Directory
+        '<section class="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-3">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center gap-2.5">' +
+            '<div class="relative flex-1 min-w-0">' +
+              '<span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[var(--muted-foreground)]">' +
+                iconSvg('search', 'w-3.5 h-3.5') +
+              '</span>' +
+              '<input id="tabi-nav-search-input" type="search" data-action="search-places" ' +
+                'value="' + esc(store, ui.searchQuery) + '" ' +
+                'placeholder="ค้นหาสถานที่ ไทย / อังกฤษ / ญี่ปุ่น" ' +
+                'class="w-full rounded-xl border border-[var(--border)] bg-[var(--content)]/60 text-[var(--foreground)] text-xs pl-8 pr-3 py-2 focus:outline-none focus:border-[var(--primary)]" />' +
             '</div>' +
-            '<label class="inline-flex items-center gap-2 text-xs font-medium text-[var(--foreground)] cursor-pointer select-none">' +
-              '<input type="checkbox" data-action="toggle-dir-city" class="rounded border-[var(--border)] accent-[var(--primary)] w-4 h-4"' + (ui.directoryOnlyActiveCity ? ' checked' : '') + ' />' +
-              '<span>แสดงเฉพาะเมืองที่เลือกบนแผนที่</span>' +
-            '</label>' +
+            '<div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">' +
+              '<label class="inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">' +
+                '<input type="checkbox" data-action="toggle-dir-city" class="rounded border-[var(--border)] accent-[var(--primary)] w-3.5 h-3.5"' + (ui.directoryOnlyActiveCity ? ' checked' : '') + ' />' +
+                '<span>เฉพาะโซนแผนที่</span>' +
+              '</label>' +
+              '<span id="tabi-nav-directory-count" class="text-xs text-[var(--muted-foreground)]">' + filteredDirCount + ' แห่ง</span>' +
+            '</div>' +
           '</div>' +
 
-          '<div class="relative">' +
-            '<span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[var(--muted-foreground)]">' +
-              iconSvg('search', 'w-4 h-4') +
-            '</span>' +
-            '<input id="tabi-nav-search-input" type="search" data-action="search-places" ' +
-              'value="' + esc(store, ui.searchQuery) + '" ' +
-              'placeholder="ค้นหา เช่น อาซากุสะ, Senso-ji, 浅草寺, ชินจูกุ, โดทงโบริ..." ' +
-              'class="w-full rounded-xl border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs sm:text-sm pl-9 pr-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />' +
-          '</div>' +
-
-          '<div class="flex flex-wrap items-center gap-1.5">' +
+          '<div class="flex items-center gap-1 overflow-x-auto pb-0.5">' +
             dirCatChipsHtml +
           '</div>' +
 
-          '<div id="tabi-nav-directory-list" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">' +
+          '<div id="tabi-nav-directory-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">' +
             renderDirectoryCardsHtml(ctx, target, origin, stationMap) +
           '</div>' +
         '</section>' +
 
-        // Taxi / Ask-Directions Modal
-        renderTaxiModal(ctx, target, stationMap) +
+        // Japanese Taxi Card Modal
+        renderTaxiModal(ctx, target, origin, stationMap) +
       '</div>';
   }
 
   // ============================================================================
-  // 12. EVENT BINDING (BOUND ONCE PER CONTAINER — ZERO DUPLICATE LISTENERS)
+  // 12. EVENT BINDING (SINGLE DELEGATED BINDING PER CONTAINER)
   // ============================================================================
 
   function selectPlaceAndSync(ctx, placeId, options) {
@@ -2139,44 +2049,13 @@
 
       if (action === 'select-day-filter') {
         const dayId = targetEl.getAttribute('data-day-id') || 'all';
-        ui.dayFilter = dayId;
-        if (dayId !== 'all') {
-          const days = (ctx.state && ctx.state.trip && Array.isArray(ctx.state.trip.days)) ? ctx.state.trip.days : [];
-          const d = days.find(function (item) { return item.id === dayId; });
-          if (d && d.city) {
-            ui.activeCity = d.city;
-          }
-          // Check if day stops span multiple cities -> switch to 'all'
-          if (d && Array.isArray(d.stops) && d.stops.length > 0) {
-            const pMap = ctx.placeMap || buildPlaceMap(ctx.data);
-            const sMap = ctx.stationMap || buildStationMap(ctx.data);
-            const citySet = Object.create(null);
-            let cityCount = 0;
-            let firstCity = null;
-            d.stops.forEach(function (stp) {
-              const norm = normalizeStopAsPlace(stp, d, pMap, sMap);
-              if (norm && norm.city && !citySet[norm.city]) {
-                citySet[norm.city] = true;
-                cityCount++;
-                if (!firstCity) firstCity = norm.city;
-              }
-            });
-            if (cityCount > 1) {
-              ui.activeCity = 'all';
-            } else if (firstCity) {
-              ui.activeCity = firstCity;
-            }
-          }
-        }
-        ui.zoom = 1;
-        ui.centerX = VIEW_W / 2;
-        ui.centerY = VIEW_H / 2;
+        applyDayFilterCitySwitch(ctx, dayId);
         renderFull(ctx);
         return;
       }
 
       if (action === 'zoom-in') {
-        ui.zoom = Math.min(4, Math.round((ui.zoom || 1) * 1.3 * 100) / 100);
+        ui.zoom = Math.min(4, Math.round((ui.zoom || 1) * 1.35 * 100) / 100);
         const c = clampCenter(ui.centerX, ui.centerY, ui.zoom);
         ui.centerX = c.x;
         ui.centerY = c.y;
@@ -2185,7 +2064,7 @@
       }
 
       if (action === 'zoom-out') {
-        ui.zoom = Math.max(0.85, Math.round(((ui.zoom || 1) / 1.3) * 100) / 100);
+        ui.zoom = Math.max(0.85, Math.round(((ui.zoom || 1) / 1.35) * 100) / 100);
         const c = clampCenter(ui.centerX, ui.centerY, ui.zoom);
         ui.centerX = c.x;
         ui.centerY = c.y;
@@ -2206,11 +2085,10 @@
         if (!t) return;
         if (t.city && ui.activeCity !== 'all' && ui.activeCity !== t.city) {
           ui.activeCity = t.city;
-          ui.zoom = 1.4;
+          ui.zoom = 1.9;
           ui.centerX = VIEW_W / 2;
           ui.centerY = VIEW_H / 2;
           renderFull(ctx);
-          // Re-center after recomputing projector for the new city
           if (ctx.lastProjector && Number.isFinite(Number(t.lat))) {
             const pt = ctx.lastProjector.project(t.lat, t.lng);
             const c = clampCenter(pt.x, pt.y, ui.zoom);
@@ -2222,7 +2100,7 @@
         }
         if (ctx.lastProjector && Number.isFinite(Number(t.lat))) {
           const pt = ctx.lastProjector.project(t.lat, t.lng);
-          ui.zoom = Math.max(1.6, ui.zoom || 1);
+          ui.zoom = Math.max(1.9, ui.zoom || 1);
           const c = clampCenter(pt.x, pt.y, ui.zoom);
           ui.centerX = c.x;
           ui.centerY = c.y;
@@ -2308,6 +2186,12 @@
         return;
       }
 
+      if (action === 'toggle-place-info') {
+        ui.showPlaceInfo = !ui.showPlaceInfo;
+        renderFull(ctx);
+        return;
+      }
+
       if (action === 'copy-address') {
         const t = ctx.resolvedTarget;
         if (!t) return;
@@ -2319,7 +2203,7 @@
         }
         const payload = lines.join('\n') || t.nameTh;
         copyTextToClipboard(payload).then(function () {
-          showToast(ctx.store, 'คัดลอกที่อยู่ญี่ปุ่นและพิกัดแล้ว', 'success');
+          showToast(ctx.store, 'คัดลอกที่อยู่และพิกัดแล้ว', 'success');
         });
         return;
       }
@@ -2330,14 +2214,14 @@
         const days = (ctx.state && ctx.state.trip && Array.isArray(ctx.state.trip.days)) ? ctx.state.trip.days : [];
         const targetDay = days.find(function (d) { return d.id === ctx.state.selectedDayId; }) || days[0];
         if (!targetDay) {
-          showToast(ctx.store, 'ไม่พบวันที่ในทริป กรุณาเพิ่มวันในแผนทริปก่อน', 'warning');
+          showToast(ctx.store, 'กรุณาเพิ่มวันในแผนทริปก่อน', 'warning');
           return;
         }
         const exists = Array.isArray(targetDay.stops) && targetDay.stops.some(function (s) {
           return s.placeId === t.id || s.titleTh === t.nameTh;
         });
         if (exists) {
-          showToast(ctx.store, 'สถานที่นี้อยู่ในแผนทริปวันนี้แล้ว', 'info');
+          showToast(ctx.store, 'สถานที่นี้อยู่ในแผนทริปแล้ว', 'info');
           return;
         }
         ctx.store.addStop(targetDay.id, {
@@ -2357,7 +2241,7 @@
           notes: t.tipsTh || '',
           visited: false,
         });
-        showToast(ctx.store, 'เพิ่ม "' + t.nameTh + '" ลงใน' + (targetDay.title || 'ทริปวันนี้') + ' แล้ว', 'success');
+        showToast(ctx.store, 'เพิ่ม "' + t.nameTh + '" ลงใน' + (targetDay.title || 'ทริป') + ' แล้ว', 'success');
         return;
       }
 
@@ -2375,7 +2259,7 @@
       }
     });
 
-    // Origin select & directory checkbox changes
+    // Origin select, Day filter select & Directory city toggle
     container.addEventListener('change', function (e) {
       const ctx = containerCtxMap.get(container);
       if (!ctx) return;
@@ -2396,6 +2280,12 @@
         return;
       }
 
+      if (action === 'change-day-filter') {
+        applyDayFilterCitySwitch(ctx, el.value || 'all');
+        renderFull(ctx);
+        return;
+      }
+
       if (action === 'toggle-dir-city') {
         ctx.ui.directoryOnlyActiveCity = !!el.checked;
         renderFull(ctx);
@@ -2403,7 +2293,7 @@
       }
     });
 
-    // Live search input (updates directory list in-place so input never loses focus)
+    // Live search input (updates directory list & count in-place to preserve input focus)
     container.addEventListener('input', function (e) {
       const ctx = containerCtxMap.get(container);
       if (!ctx) return;
@@ -2419,7 +2309,7 @@
       }
       if (countEl) {
         const count = getFilteredDirectoryPlaces(ctx, stationMap).length;
-        countEl.textContent = 'พบ ' + count + ' สถานที่ (ค้นหาได้ทั้งภาษาไทย อังกฤษ และญี่ปุ่น)';
+        countEl.textContent = count + ' แห่ง';
       }
     });
 
@@ -2441,13 +2331,12 @@
       }
     });
 
-    // Pointer drag-to-pan on SVG map (doesn't interfere with pin clicks)
+    // Smooth pointer drag-to-pan on SVG map
     container.addEventListener('pointerdown', function (e) {
       const ctx = containerCtxMap.get(container);
       if (!ctx) return;
       const svg = e.target && e.target.closest ? e.target.closest('#tabi-nav-map-svg') : null;
       if (!svg) return;
-      // Don't start drag on interactive pin targets
       if (e.target.closest('[data-action="select-place"], [data-action="select-station"]')) return;
       const rect = svg.getBoundingClientRect();
       if (!rect.width || !rect.height) return;

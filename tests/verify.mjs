@@ -25,7 +25,7 @@ function test(name, fn) {
   }
 }
 
-console.log('=== TabiNote Japan Verification Suite ===\n');
+console.log('=== TabiNote Japan Minimal UI & Clean Starter Verification Suite ===\n');
 
 // Load core modules via CommonJS
 const TabiData = require(path.join(ROOT, 'src/data/japan-data.js'));
@@ -36,9 +36,9 @@ const TabiNavigation = require(path.join(ROOT, 'src/modules/navigation.js'));
 const TabiItinerary = require(path.join(ROOT, 'src/modules/itinerary.js'));
 
 // ---------------------------------------------------------------------------
-// 1. Data & Graph Integrity
+// 1. Data, Clean Starter State & Graph Integrity
 // ---------------------------------------------------------------------------
-console.log('[1] Data & Graph Integrity');
+console.log('[1] Data, Clean Starter State & Graph Integrity');
 
 test('PLACES have valid nearestStationId, coordinates, Thai/JP names, addressJp, city, category', () => {
   assert.ok(Array.isArray(TabiData.PLACES) && TabiData.PLACES.length >= 30, 'Expected >= 30 places');
@@ -93,43 +93,37 @@ test('STATIONS are 100% connected and RAIL_EDGES reference valid stations & line
       }
     }
   }
-  assert.equal(visited.size, TabiData.STATIONS.length, `Disconnected stations found: ${TabiData.STATIONS.filter((s) => !visited.has(s.id)).map((s) => s.id).join(', ')}`);
+  assert.equal(
+    visited.size,
+    TabiData.STATIONS.length,
+    `Disconnected stations found: ${TabiData.STATIONS.filter((s) => !visited.has(s.id)).map((s) => s.id).join(', ')}`
+  );
 });
 
-test('SAMPLE_TRIP and SAMPLE_EXPENSES are valid and cross-consistent', () => {
+test('Sample Trip & Sample Expenses are completely removed (clean empty starter state)', () => {
+  assert.ok(Array.isArray(TabiData.SAMPLE_EXPENSES), 'SAMPLE_EXPENSES must be an array');
+  assert.equal(TabiData.SAMPLE_EXPENSES.length, 0, 'SAMPLE_EXPENSES must be empty (length === 0)');
+
   const trip = TabiData.SAMPLE_TRIP;
-  const stationIds = new Set(TabiData.STATIONS.map((s) => s.id));
-  const placeIds = new Set(TabiData.PLACES.map((p) => p.id));
-  const cityIds = new Set(TabiData.CITIES.map((c) => c.id));
-  const expCatIds = new Set(TabiData.EXPENSE_CATEGORIES.map((c) => c.id));
-  const payIds = new Set(TabiData.PAYMENT_METHODS.map((p) => p.id));
+  const defaultTrip = TabiData.DEFAULT_TRIP;
+  assert.ok(trip && typeof trip === 'object', 'SAMPLE_TRIP must exist as starter template');
+  assert.ok(defaultTrip && typeof defaultTrip === 'object', 'DEFAULT_TRIP must exist as starter template');
+  assert.deepEqual(trip, defaultTrip, 'SAMPLE_TRIP and DEFAULT_TRIP should match clean starter template');
 
-  assert.ok(trip && Array.isArray(trip.days) && trip.days.length >= 3);
-  assert.ok(trip.budgetYen > 0 && trip.exchangeRate > 0);
-  const dayIds = new Set();
-  const stopIds = new Set();
-  for (const d of trip.days) {
-    assert.ok(d.id && !dayIds.has(d.id), `Duplicate/missing day id: ${d.id}`);
-    dayIds.add(d.id);
-    assert.ok(cityIds.has(d.city), `Day ${d.id} invalid city: ${d.city}`);
-    assert.ok(Array.isArray(d.stops) && d.stops.length > 0, `Day ${d.id} has no stops`);
-    for (const st of d.stops) {
-      assert.ok(st.id && !stopIds.has(st.id), `Duplicate/missing stop id: ${st.id}`);
-      stopIds.add(st.id);
-      if (st.placeId) assert.ok(placeIds.has(st.placeId), `Stop ${st.id} invalid placeId: ${st.placeId}`);
-      if (st.nearestStationId) assert.ok(stationIds.has(st.nearestStationId), `Stop ${st.id} invalid nearestStationId: ${st.nearestStationId}`);
-    }
-  }
+  assert.equal(trip.startDate, '', 'Default starter trip startDate should be empty string');
+  assert.equal(trip.budgetYen, 0, 'Default starter trip budgetYen should be 0');
+  assert.ok(trip.exchangeRate > 0, 'Default starter trip exchangeRate must be > 0');
+  assert.ok(Array.isArray(trip.days) && trip.days.length === 1, 'Starter trip must have exactly 1 empty day');
+  assert.ok(Array.isArray(trip.days[0].stops) && trip.days[0].stops.length === 0, 'Day 1 must have 0 stops');
 
-  assert.ok(Array.isArray(TabiData.SAMPLE_EXPENSES) && TabiData.SAMPLE_EXPENSES.length >= 5);
-  for (const exp of TabiData.SAMPLE_EXPENSES) {
-    assert.ok(exp.id && exp.title, `Expense missing id/title`);
-    assert.ok(dayIds.has(exp.dayId), `Expense ${exp.id} references unknown dayId: ${exp.dayId}`);
-    assert.ok(expCatIds.has(exp.category), `Expense ${exp.id} invalid category: ${exp.category}`);
-    assert.ok(payIds.has(exp.paymentMethod), `Expense ${exp.id} invalid paymentMethod: ${exp.paymentMethod}`);
-    assert.ok(typeof exp.amountYen === 'number' && exp.amountYen > 0, `Expense ${exp.id} invalid amountYen`);
-    assert.ok(typeof exp.splitCount === 'number' && exp.splitCount >= 1, `Expense ${exp.id} invalid splitCount`);
-  }
+  const store = TabiStoreModule.createStore(TabiData);
+  const st = store.getState();
+  const totalStops = st.trip.days.reduce((sum, d) => sum + d.stops.length, 0);
+  assert.equal(st.trip.days.length, 1, 'Fresh store must start with 1 day');
+  assert.equal(totalStops, 0, 'Fresh store must start with 0 stops');
+  assert.equal(st.expenses.length, 0, 'Fresh store must start with 0 expenses');
+  assert.equal(st.trip.budgetYen, 0, 'Fresh store must start with budgetYen === 0');
+  assert.equal(st.trip.startDate, '', 'Fresh store must start with empty startDate');
 });
 
 // ---------------------------------------------------------------------------
@@ -199,12 +193,31 @@ test('Edge cases: same origin/dest and unknown stations return clean empty array
 });
 
 // ---------------------------------------------------------------------------
-// 3. Expense Logic & Store CRUD
+// 3. Expense Logic (Empty + Populated) & Store CRUD
 // ---------------------------------------------------------------------------
 console.log('\n[3] Expense Logic & Store CRUD');
 
+test('summarizeExpenses handles empty expenses=[] and budgetYen=0 with zero NaN', () => {
+  const emptySummary = TabiExpenses.summarizeExpenses([], TabiData.DEFAULT_TRIP);
+  assert.equal(emptySummary.totalYen, 0);
+  assert.equal(emptySummary.totalThb, 0);
+  assert.equal(emptySummary.budgetYen, 0);
+  assert.equal(emptySummary.remainingYen, 0);
+  assert.equal(emptySummary.percentUsed, 0);
+  assert.ok(!Number.isNaN(emptySummary.percentUsed), 'percentUsed must not be NaN when budgetYen is 0');
+  assert.equal(emptySummary.myShareYen, 0);
+  assert.equal(emptySummary.count, 0);
+});
+
 test('summarizeExpenses computes totals, THB, budget %, split myShareYen, Tax-Free, and breakdowns accurately', () => {
-  const sampleTrip = { budgetYen: 100000, exchangeRate: 0.25, days: TabiData.SAMPLE_TRIP.days };
+  const sampleTrip = {
+    budgetYen: 100000,
+    exchangeRate: 0.25,
+    days: [
+      { id: 'day-1', dayNumber: 1, title: 'วันที่ 1', city: 'tokyo', stops: [] },
+      { id: 'day-2', dayNumber: 2, title: 'วันที่ 2', city: 'kyoto', stops: [] }
+    ]
+  };
   const sampleExps = [
     { id: 'e1', title: 'Ramen', dayId: 'day-1', amountYen: 4000, category: 'food', paymentMethod: 'cash', splitCount: 2, taxFree: false },
     { id: 'e2', title: 'Donki', dayId: 'day-1', amountYen: 11000, category: 'shopping', paymentMethod: 'card', splitCount: 1, taxFree: true },
@@ -216,7 +229,6 @@ test('summarizeExpenses computes totals, THB, budget %, split myShareYen, Tax-Fr
   assert.equal(s.budgetYen, 100000);
   assert.equal(s.remainingYen, 79000);
   assert.equal(Math.round(s.percentUsed), 21);
-  // myShareYen = 4000/2 + 11000/1 + 6000/3 = 2000 + 11000 + 2000 = 15000
   assert.equal(Math.round(s.myShareYen), 15000);
   assert.equal(s.taxFreeTotalYen, 11000);
   assert.equal(s.byCategory.food.totalYen, 4000);
@@ -229,18 +241,18 @@ test('summarizeExpenses computes totals, THB, budget %, split myShareYen, Tax-Fr
   assert.equal(s.byPayment.ic_card.totalYen, 6000);
 });
 
-test('TabiStore expense CRUD and draft clearing work cleanly', () => {
+test('TabiStore expense CRUD and draft clearing work cleanly from 0 initial expenses', () => {
   const store = TabiStoreModule.createStore(TabiData);
-  const initialCount = store.getState().expenses.length;
+  assert.equal(store.getState().expenses.length, 0);
 
   store.navigateTo('expenses', {
-    draft: { title: 'Shinkansen', dayId: 'day-3', amountYen: 14170, category: 'transport' }
+    draft: { title: 'Shinkansen', dayId: 'day-1', amountYen: 14170, category: 'transport' }
   });
   assert.equal(store.getState().activeTab, 'expenses');
   assert.equal(store.getState().expenseDraft.title, 'Shinkansen');
 
-  const added = store.addExpense({ title: 'Shinkansen', dayId: 'day-3', amountYen: 14170, category: 'transport', splitCount: 2, taxFree: false });
-  assert.equal(store.getState().expenses.length, initialCount + 1);
+  const added = store.addExpense({ title: 'Shinkansen', dayId: 'day-1', amountYen: 14170, category: 'transport', splitCount: 2, taxFree: false });
+  assert.equal(store.getState().expenses.length, 1);
   assert.equal(store.getState().expenseDraft, null, 'addExpense must clear expenseDraft');
 
   store.updateExpense(added.id, { amountYen: 15000, taxFree: true });
@@ -249,7 +261,7 @@ test('TabiStore expense CRUD and draft clearing work cleanly', () => {
   assert.equal(updated.taxFree, true);
 
   store.deleteExpense(added.id);
-  assert.equal(store.getState().expenses.length, initialCount);
+  assert.equal(store.getState().expenses.length, 0);
 });
 
 // ---------------------------------------------------------------------------
@@ -291,16 +303,19 @@ test('estimateTravel returns realistic walkMin, transitMin, and taxiYenEstimate'
 });
 
 // ---------------------------------------------------------------------------
-// 5. Itinerary & Store CRUD + Cross-tab navigateTo
+// 5. Itinerary & Store CRUD + Empty StartDate Safety + Reset
 // ---------------------------------------------------------------------------
-console.log('\n[5] Itinerary & Store CRUD + Cross-tab Payloads');
+console.log('\n[5] Itinerary & Store CRUD + Empty StartDate & Reset');
 
-test('Days CRUD (addDay, updateDay, deleteDay, cannot delete last day)', () => {
+test('Days CRUD handles empty startDate="" without Invalid Date and enforces >= 1 day', () => {
   const store = TabiStoreModule.createStore(TabiData);
-  const startLen = store.getState().trip.days.length;
+  assert.equal(store.getState().trip.days.length, 1);
+  assert.equal(store.getState().trip.startDate, '');
+
   const newDay = store.addDay('วันช้อปปิ้งเพิ่มเติม', 'tokyo');
-  assert.equal(store.getState().trip.days.length, startLen + 1);
+  assert.equal(store.getState().trip.days.length, 2);
   assert.equal(store.getState().selectedDayId, newDay.id);
+  assert.equal(newDay.date, '', 'When startDate is empty, added day date must be empty string (not Invalid Date)');
 
   store.updateDay(newDay.id, { title: 'วันเก็บตกโตเกียว', city: 'kamakura' });
   const found = store.getState().trip.days.find((d) => d.id === newDay.id);
@@ -308,19 +323,16 @@ test('Days CRUD (addDay, updateDay, deleteDay, cannot delete last day)', () => {
   assert.equal(found.city, 'kamakura');
 
   assert.equal(store.deleteDay(newDay.id), true);
-  assert.equal(store.getState().trip.days.length, startLen);
-
-  // Delete down to 1 day and verify last day cannot be deleted
-  while (store.getState().trip.days.length > 1) {
-    assert.equal(store.deleteDay(store.getState().trip.days[store.getState().trip.days.length - 1].id), true);
-  }
+  assert.equal(store.getState().trip.days.length, 1);
   assert.equal(store.deleteDay(store.getState().trip.days[0].id), false);
   assert.equal(store.getState().trip.days.length, 1);
 });
 
 test('Stops CRUD & moveStop (supports up/down AND -1/+1 + boundaries)', () => {
   const store = TabiStoreModule.createStore(TabiData);
-  const day = store.addDay('วันทดสอบ', 'tokyo');
+  const day = store.getState().trip.days[0];
+  assert.equal(day.stops.length, 0);
+
   const s1 = store.addStop(day.id, { titleTh: 'Stop 1', time: '09:00', costYen: 500 });
   const s2 = store.addStop(day.id, { titleTh: 'Stop 2', time: '11:00', costYen: 1000 });
   const s3 = store.addStop(day.id, { titleTh: 'Stop 3', time: '14:00', costYen: 1500 });
@@ -328,29 +340,23 @@ test('Stops CRUD & moveStop (supports up/down AND -1/+1 + boundaries)', () => {
   const getIds = () => store.getState().trip.days.find((d) => d.id === day.id).stops.map((s) => s.id);
   assert.deepEqual(getIds(), [s1.id, s2.id, s3.id]);
 
-  // Move up with 'up'
   store.moveStop(day.id, s2.id, 'up');
   assert.deepEqual(getIds(), [s2.id, s1.id, s3.id]);
 
-  // Move down with 'down'
   store.moveStop(day.id, s2.id, 'down');
   assert.deepEqual(getIds(), [s1.id, s2.id, s3.id]);
 
-  // Move up with -1
   store.moveStop(day.id, s3.id, -1);
   assert.deepEqual(getIds(), [s1.id, s3.id, s2.id]);
 
-  // Move down with +1
   store.moveStop(day.id, s3.id, 1);
   assert.deepEqual(getIds(), [s1.id, s2.id, s3.id]);
 
-  // Boundary no-ops
   store.moveStop(day.id, s1.id, 'up');
   assert.deepEqual(getIds(), [s1.id, s2.id, s3.id]);
   store.moveStop(day.id, s3.id, 'down');
   assert.deepEqual(getIds(), [s1.id, s2.id, s3.id]);
 
-  // Update & Delete
   store.updateStop(day.id, s2.id, { titleTh: 'Stop 2 Edited', visited: true, costYen: 2200 });
   const edited = store.getState().trip.days.find((d) => d.id === day.id).stops.find((s) => s.id === s2.id);
   assert.equal(edited.titleTh, 'Stop 2 Edited');
@@ -361,46 +367,65 @@ test('Stops CRUD & moveStop (supports up/down AND -1/+1 + boundaries)', () => {
   assert.deepEqual(getIds(), [s1.id, s3.id]);
 });
 
-test('Cross-tab navigateTo payloads and JSON backup export/import', () => {
+test('Cross-tab navigateTo payloads, JSON backup export/import, and resetTrip back to 0 stops & 0 expenses', () => {
   const store = TabiStoreModule.createStore(TabiData);
 
-  store.navigateTo('navigation', { placeId: 'kiyomizu_dera', originPlaceId: 'kyoto_station', dayId: 'day-3' });
+  store.navigateTo('navigation', { placeId: 'kiyomizu_dera', originPlaceId: 'kyoto_station', dayId: 'day-1' });
   assert.equal(store.getState().activeTab, 'navigation');
   assert.equal(store.getState().navTargetPlaceId, 'kiyomizu_dera');
   assert.equal(store.getState().navOriginPlaceId, 'kyoto_station');
-  assert.equal(store.getState().selectedDayId, 'day-3');
 
   store.navigateTo('trains', { fromId: 'kyoto', toId: 'namba', mode: 'cheapest', jrPassOnly: true });
   assert.equal(store.getState().activeTab, 'trains');
   assert.deepEqual(store.getState().trainQuery, { fromId: 'kyoto', toId: 'namba', mode: 'cheapest', jrPassOnly: true });
 
-  store.navigateTo('expenses', { draft: { title: 'Matcha', amountYen: 800, category: 'food', dayId: 'day-3' } });
+  store.navigateTo('expenses', { draft: { title: 'Matcha', amountYen: 800, category: 'food', dayId: 'day-1' } });
   assert.equal(store.getState().activeTab, 'expenses');
   assert.equal(store.getState().expenseDraft.title, 'Matcha');
 
-  store.navigateTo('itinerary', { dayId: 'day-2' });
-  assert.equal(store.getState().activeTab, 'itinerary');
-  assert.equal(store.getState().selectedDayId, 'day-2');
-
-  // Backup export/import
+  // Populate trip, export JSON, reset back to clean starter trip, then re-import
   store.updateTripMeta({ title: 'Backup Test Trip', startDate: '2026-05-01', budgetYen: 200000, exchangeRate: 0.24 });
+  store.addStop('day-1', { titleTh: 'วัดเซ็นโซจิ', placeId: 'sensoji' });
+  store.addExpense({ title: 'ราเมง', amountYen: 1200, category: 'food', dayId: 'day-1' });
   assert.equal(store.getState().trip.days[0].date, '2026-05-01');
+
   const exported = store.exportBackupJson();
-  store.resetDemoData();
-  assert.notEqual(store.getState().trip.title, 'Backup Test Trip');
+  store.resetTrip();
+  assert.equal(store.getState().trip.days.length, 1);
+  assert.equal(store.getState().trip.days[0].stops.length, 0);
+  assert.equal(store.getState().expenses.length, 0);
+  assert.equal(store.getState().trip.budgetYen, 0);
+  assert.equal(store.getState().trip.startDate, '');
+
   const imported = store.importBackupJson(exported);
   assert.equal(imported.ok, true);
   assert.equal(store.getState().trip.title, 'Backup Test Trip');
+  assert.equal(store.getState().trip.days[0].stops.length, 1);
+  assert.equal(store.getState().expenses.length, 1);
   assert.equal(store.importBackupJson('{"bad":true}').ok, false);
 });
 
 // ---------------------------------------------------------------------------
-// 6. Built HTML Audit (dist/artifact.html & dist/index.html)
+// 6. Cloudflare Build / Dry-Run Deploy & Built HTML Audit (generative_ui)
 // ---------------------------------------------------------------------------
-console.log('\n[6] Built HTML Audit & generative_ui Compliance');
+console.log('\n[6] Cloudflare Build, Dry-Run Deploy & generative_ui Compliance');
+
+test('npx cf build and npx cf deploy --prebuilt --dry-run both exit 0', () => {
+  execFileSync('npx', ['cf', 'build'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    timeout: 90000
+  });
+  execFileSync('npx', ['cf', 'deploy', '--prebuilt', '--dry-run'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    timeout: 60000
+  });
+});
 
 const artifactPath = path.join(ROOT, 'dist/artifact.html');
 const indexPath = path.join(ROOT, 'dist/index.html');
+const cfIndexPath = path.join(ROOT, 'dist/cf/index.html');
 
 function extractInlineScripts(html) {
   const scripts = [];
@@ -415,13 +440,16 @@ function extractInlineScripts(html) {
   return scripts;
 }
 
-test('dist/artifact.html and dist/index.html exist and have valid balanced/parseable inline JS', () => {
+test('dist/artifact.html, dist/index.html, and dist/cf/index.html exist, have valid JS, and contain NO legacy demo reset text', () => {
   for (const [label, filePath] of [['dist/artifact.html', artifactPath], ['dist/index.html', indexPath]]) {
     assert.ok(fs.existsSync(filePath), `${label} missing`);
     const html = fs.readFileSync(filePath, 'utf8');
+    assert.ok(!html.includes('รีเซ็ตเป็นทริปตัวอย่าง'), `${label} still contains legacy "รีเซ็ตเป็นทริปตัวอย่าง" text!`);
+    assert.ok(html.includes('ล้างข้อมูลเริ่มทริปใหม่'), `${label} missing "ล้างข้อมูลเริ่มทริปใหม่" menu label!`);
+
     const openCount = (html.match(/<script\b/gi) || []).length;
     const closeCount = (html.match(/<\/script>/gi) || []).length;
-    assert.equal(openCount, closeCount, `${label}: mismatched <script> (${openCount}) vs </script> (${closeCount}) — likely unescaped </script> inside inline JS!`);
+    assert.equal(openCount, closeCount, `${label}: mismatched <script> (${openCount}) vs </script> (${closeCount})`);
 
     const scripts = extractInlineScripts(html);
     assert.equal(scripts.length, openCount, `${label}: script regex mismatch`);
@@ -429,9 +457,20 @@ test('dist/artifact.html and dist/index.html exist and have valid balanced/parse
     assert.equal(inlineScripts.length, 7, `${label}: expected 7 inline script blocks (data, store, 4 modules, app)`);
     inlineScripts.forEach((s, idx) => {
       assert.doesNotMatch(s.body, /<\/script>/i, `${label}: inline script #${idx + 1} contains raw </script>`);
-      // Verify valid JavaScript syntax via vm.Script
       new vm.Script(s.body, { filename: `${label}#script${idx + 1}` });
     });
+  }
+
+  assert.ok(fs.existsSync(cfIndexPath), 'dist/cf/index.html missing');
+  const cfHtml = fs.readFileSync(cfIndexPath, 'utf8');
+  assert.ok(!cfHtml.includes('รีเซ็ตเป็นทริปตัวอย่าง'), 'dist/cf/index.html contains legacy demo text');
+  const assetRefs = [...cfHtml.matchAll(/(?:src|href)=["'](\/assets\/[^"']+)["']/g)].map((m) => m[1]);
+  assert.equal(assetRefs.length, 8, `dist/cf/index.html expected 1 CSS + 7 JS asset refs, found ${assetRefs.length}`);
+  for (const ref of assetRefs) {
+    const assetDisk = path.join(ROOT, 'dist/cf', ref);
+    assert.ok(fs.existsSync(assetDisk), `dist/cf missing referenced asset: ${ref}`);
+    const content = fs.readFileSync(assetDisk, 'utf8');
+    assert.ok(!content.includes('รีเซ็ตเป็นทริปตัวอย่าง'), `dist/cf${ref} still contains legacy "รีเซ็ตเป็นทริปตัวอย่าง"`);
   }
 });
 
@@ -481,15 +520,15 @@ test('dist/index.html contains standalone theme fallback tokens', () => {
 // ---------------------------------------------------------------------------
 // 7. Real Browser E2E Verification (Headless Chromium via Playwright)
 // ---------------------------------------------------------------------------
-console.log('\n[7] Real Browser E2E Verification (Chromium Playwright)');
+console.log('\n[7] Real Browser E2E Verification (Chromium Playwright on artifact.html, index.html, and served dist/cf/)');
 
-test('Headless Chromium E2E test passes on dist/artifact.html and dist/index.html', () => {
+test('Headless Chromium E2E test passes on dist/artifact.html, dist/index.html, and served dist/cf/', () => {
   const e2eScript = path.join(__dirname, 'e2e_browser.py');
   assert.ok(fs.existsSync(e2eScript), 'tests/e2e_browser.py missing');
   const out = execFileSync('python3', [e2eScript], {
     cwd: ROOT,
     encoding: 'utf8',
-    timeout: 90000
+    timeout: 180000
   });
   if (out && out.trim()) {
     for (const line of out.trim().split('\n')) {
