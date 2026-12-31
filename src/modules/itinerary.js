@@ -516,7 +516,7 @@
         '<div>' +
           '<button type="button" data-action="toggle-add-stop" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer hover:opacity-90">' +
             ICONS.plus +
-            '<span>+ เพิ่มสถานที่</span>' +
+            '<span>เพิ่มสถานที่</span>' +
           '</button>' +
         '</div>' +
         (suggestions.length > 0
